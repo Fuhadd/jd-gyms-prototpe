@@ -325,10 +325,22 @@ def delete_me(cur: CurrentDep, session: SessionDep, body: DeleteRequest = Body(.
             "membership_active", "Your membership is active. Cancel it first, then delete."
         )
     for model in (
-        Visit, Booking, WaitlistEntry, Rating, CashTransaction, Referral, Notification,
-        NotificationPrefs, PrivacyPrefs, SupportMessage, FeedbackItem, QuietAlert,
-        PaymentMethod, RewardsAccount, Freeze,
-    ):  # fmt: skip
+        Visit,
+        Booking,
+        WaitlistEntry,
+        Rating,
+        CashTransaction,
+        Referral,
+        Notification,
+        NotificationPrefs,
+        PrivacyPrefs,
+        SupportMessage,
+        FeedbackItem,
+        QuietAlert,
+        PaymentMethod,
+        RewardsAccount,
+        Freeze,
+    ):
         session.exec(delete(model).where(model.member_id == mid))  # type: ignore[attr-defined]
     now = clock.now()
     for d in session.exec(select(DeviceSession).where(DeviceSession.member_id == mid)).all():

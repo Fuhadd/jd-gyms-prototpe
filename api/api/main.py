@@ -76,50 +76,77 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     for module in _routers():
         app.include_router(module.router, prefix="/v1")
+    _document_auth_errors(app)
     return app
 
 
-def _routers() -> list:
-    """Feature routers. Each module exposes `router`."""
-    import importlib
+def _document_auth_errors(app: FastAPI) -> None:
+    """Every route that needs a bearer token can answer 401 in the shared error shape."""
+    from fastapi.openapi.utils import get_openapi
 
-    names = [
-        "health",
-        "auth",
-        "join",
-        "member",
-        "passes",
-        "gyms",
-        "classes",
-        "progress",
-        "rewards",
-        "membership",
-        "payments",
-        "notifications",
-        "privacy",
-        "support",
-        "dev",
-    ]
-    modules = [health]
-    for name in names[1:]:
-        try:
-            modules.append(importlib.import_module(f"api.routers.{name}"))
-        except ModuleNotFoundError as exc:
-            if exc.name != f"api.routers.{name}":
-                raise
-    return modules
+    from .errors import responses
+
+    def openapi() -> dict:
+        if app.openapi_schema:
+            return app.openapi_schema
+        spec = get_openapi(
+            title=app.title,
+            version=app.version,
+            description=app.description,
+            routes=app.routes,
+            tags=app.openapi_tags,
+        )
+        err = responses(401)[401]
+        for ops in spec["paths"].values():
+            for op in ops.values():
+                if op.get("security") and "401" not in op["responses"]:
+                    op["responses"]["401"] = {
+                        "description": err["description"],
+                        "content": {
+                            "application/json": {
+                                "schema": {"$ref": "#/components/schemas/ErrorResponse"}
+                            }
+                        },
+                    }
+        app.openapi_schema = spec
+        return spec
+
+    app.openapi = openapi  # type: ignore[method-assign]
+
+
+def _routers() -> list:
+    """Feature routers, in the order they appear in the OpenAPI document."""
+    from .routers import (
+        auth,
+        classes,
+        dev,
+        gyms,
+        join,
+        member,
+        membership,
+        notifications,
+        passes,
+        payments,
+        privacy,
+        progress,
+        rewards,
+        support,
+    )
+
+    return [
+        health, auth, join, member, passes, gyms, classes, progress, rewards, membership,
+        payments, notifications, privacy, support, dev,
+    ]  # fmt: skip
 
 
 def _maybe_seed(settings: Settings) -> None:
     if not settings.seed_if_empty:
         return
-    try:
-        from sqlmodel import Session, select
+    from sqlmodel import Session, select
 
-        from .models import Member
-        from .seed import seed
-    except ModuleNotFoundError:
-        return
+    from .models import Member
+    from .seed import seed
+
     with Session(db.get_engine()) as session:
         if session.exec(select(Member)).first() is None:
             log.info("Empty database: seeding demo data")

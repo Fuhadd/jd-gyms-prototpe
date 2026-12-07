@@ -350,3 +350,4 @@ class HelpArticle(SQLModel, table=True):
     title: str
     body: str
     top: bool = False
+    sort: int = 0

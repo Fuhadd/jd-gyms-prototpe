@@ -192,8 +192,16 @@ def join(body: JoinRequest, session: SessionDep, settings: SettingsDep):
         "direct_debit": "Direct Debit",
         "card": f"{brand} •••• {last4}",
     }[pm.method]
-    session.add(PaymentMethod(member_id=mid, kind=pm.method, brand=brand, last4=last4,
-                              exp_month=pm.exp_month, exp_year=pm.exp_year))  # fmt: skip
+    session.add(
+        PaymentMethod(
+            member_id=mid,
+            kind=pm.method,
+            brand=brand,
+            last4=last4,
+            exp_month=pm.exp_month,
+            exp_year=pm.exp_year,
+        )
+    )
     session.add(
         Payment(
             member_id=mid,

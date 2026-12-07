@@ -447,8 +447,8 @@ def seed(session: Session) -> dict[str, int]:
             created_at=now - timedelta(minutes=5),
         )
     )
-    for aid_, cat, title, top, body in HELP_ARTICLES:
-        session.add(HelpArticle(id=aid_, category=cat, title=title, body=body, top=top))
+    for i, (aid_, cat, title, top, body) in enumerate(HELP_ARTICLES):
+        session.add(HelpArticle(id=aid_, category=cat, title=title, body=body, top=top, sort=i))
     session.commit()
     return stats
 

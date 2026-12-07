@@ -142,8 +142,13 @@ def receipt_pdf(member: Member, p: Payment) -> bytes:
     pdf.set_font("Helvetica", "B", 18)
     pdf.cell(0, 10, "JD Gyms Concept", new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "", 9)
-    pdf.cell(0, 5, "Unofficial concept, not affiliated with JD Gyms. Placeholder data.",
-             new_x="LMARGIN", new_y="NEXT")  # fmt: skip
+    pdf.cell(
+        0,
+        5,
+        "Unofficial concept, not affiliated with JD Gyms. Placeholder data.",
+        new_x="LMARGIN",
+        new_y="NEXT",
+    )
     pdf.ln(6)
     pdf.set_font("Helvetica", "B", 14)
     title = "Refund" if p.status == "refunded" else "Receipt"

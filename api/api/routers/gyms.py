@@ -29,8 +29,15 @@ router = APIRouter(tags=["Gyms"])
 
 # Where the demo phone "is" when no location is given (central Wigan).
 DEMO_LOCATION = (53.5364, -2.6431)
-WEEKDAY_PLURAL = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays",
-                  "Sundays"]  # fmt: skip
+WEEKDAY_PLURAL = [
+    "Mondays",
+    "Tuesdays",
+    "Wednesdays",
+    "Thursdays",
+    "Fridays",
+    "Saturdays",
+    "Sundays",
+]
 
 
 def miles(a: tuple[float, float], b: tuple[float, float]) -> float:

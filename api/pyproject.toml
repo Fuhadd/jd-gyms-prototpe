@@ -34,3 +34,4 @@ filterwarnings = ["ignore::DeprecationWarning:fastapi.testclient", "ignore:Using
 [tool.ruff.lint.per-file-ignores]
 "api/seed.py" = ["E501"]
 "tests/*" = ["E501"]
+"api/scripts/export_openapi.py" = ["E501"]

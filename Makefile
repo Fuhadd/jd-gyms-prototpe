@@ -12,7 +12,7 @@ help:
 	@echo "make app-android  Boot the Android emulator and run the app"
 	@echo "make test         Run backend and app tests"
 	@echo "make lint         ruff + flutter analyze"
-	@echo "make openapi      Export docs/openapi.json"
+	@echo "make openapi      Export docs/openapi.json and docs/API.md"
 
 api:
 	cd api && uv run uvicorn api.main:create_app --factory --reload --host $(API_HOST) --port $(API_PORT)
@@ -37,7 +37,7 @@ format:
 	@if [ -f app/pubspec.yaml ]; then cd app && dart format lib test integration_test; fi
 
 openapi:
-	cd api && uv run python -m api.scripts.export_openapi ../docs/openapi.json
+	cd api && uv run python -m api.scripts.export_openapi ../docs
 
 goldens:
 	cd app && flutter test --update-goldens test/goldens

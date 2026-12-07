@@ -141,12 +141,25 @@ def magic_link(body: MagicLinkRequest, session: SessionDep, settings: SettingsDe
             )
         )
         session.commit()
-        log.warning("Magic link for %s: %s://auth/verify?token=%s (code %s)",
-                    email, settings.public_app_scheme, token, code)  # fmt: skip
+        log.warning(
+            "Magic link for %s: %s://auth/verify?token=%s (code %s)",
+            email,
+            settings.public_app_scheme,
+            token,
+            code,
+        )
     else:
         # Still record the attempt so the cooldown applies equally.
-        session.add(MagicLink(email=email, code="", token=secrets.token_urlsafe(24),
-                              created_at=now, expires_at=now, used_at=now))  # fmt: skip
+        session.add(
+            MagicLink(
+                email=email,
+                code="",
+                token=secrets.token_urlsafe(24),
+                created_at=now,
+                expires_at=now,
+                used_at=now,
+            )
+        )
         session.commit()
     dev = settings.dev_mode
     return MagicLinkResponse(
