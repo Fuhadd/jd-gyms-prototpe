@@ -264,6 +264,18 @@ def seed(session: Session) -> dict[str, int]:
             paid_until=next_bill - timedelta(days=1),
         )
     )
+    for m in others:
+        session.add(
+            Membership(
+                member_id=m.id,
+                plan_id="plus",
+                price_pence=PLUS_PRICE,
+                started_on=date(2025, 1, 1),
+                billing_day=1,
+                next_billing_date=next_bill,
+                paid_until=next_bill - timedelta(days=1),
+            )
+        )
     session.add(
         PaymentMethod(
             member_id=aid, kind="card", brand="Visa", last4="4821", exp_month=8, exp_year=2028
