@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · Set up</title>
+
+</head>
+<body>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.92}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+input::placeholder{color:var(--mute)}
+</style>
+
+<div style="--bg:#F6F7F5;--card:#FFFFFF;--card2:#EFF1EE;--ink:#101210;--mute:#5E645E;--line:#E4E7E2;--g:#16C516;--onG:#0B0B0B;--gText:#0A7A0A;--tint:#E3F5E3;--tintInk:#0A4F0A;--tintLine:#C9EAC9;--ok:#0A7A0A;--warn:#8A5A00;--bad:#B3261E;--badTint:#FBEAE8;--amber:#FFB020;--bar:#DDE0DB;--h1:#CDEFCD;--h2:#86DF86;--toggleOff:#D5D8D3;--knob:#FFFFFF;--qr:#FFFFFF;--tab:#FFFFFF;--tabLine:#E4E7E2;--tabOff:#6B716B;--tabOn:#0A7A0A;--tabPill:#E3F5E3;--hero:#16C516;--onHero:#0B0B0B;--heroMute:#0B4D0B;--heroDeco:#2BD12B">
+<div style="width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;padding:60px 20px 36px;position:relative;overflow:hidden;font-feature-settings:'tnum'">
+<div style="display:flex;flex-direction:column;height:100%">
+  <a href="JoinDone.html" aria-label="Back" style="width:42px;height:42px;border-radius:21px;background:var(--card);border:1px solid var(--line);box-sizing:border-box;display:grid;place-items:center;color:var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <h1 style="margin:22px 0 0;font-size:32px;font-weight:800;letter-spacing:-.025em;line-height:1.05">Two taps and<br>you're set</h1>
+  <p style="margin:10px 0 0;font-size:15px;color:var(--mute);font-weight:600;line-height:1.45">All optional. Change any of these later in Settings.</p>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:22px">
+    <div style="display:flex;align-items:center;gap:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);padding:14px 16px">
+      <span style="width:42px;height:42px;border-radius:13px;background:var(--tint);color:var(--tintInk);display:grid;place-items:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9 9v1.5M15 9v1.5M12 9v4h-1M9 16c1.8 1.3 4.2 1.3 6 0"/></svg></span>
+      <div style="flex:1"><div style="font-size:15px;font-weight:800">Sign in with Face ID</div><div style="font-size:12px;color:var(--mute);font-weight:600">No passwords, no codes</div></div>
+      <span style="width:50px;height:30px;border-radius:15px;background:var(--g);position:relative;display:block;flex:none"><span style="position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:12px;background:#FFFFFF"></span></span>
+    </div>
+    <div style="border-radius:20px;background:var(--card);border:1px solid var(--line);padding:14px 16px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="width:42px;height:42px;border-radius:13px;background:var(--tint);color:var(--tintInk);display:grid;place-items:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span>
+        <div style="flex:1"><div style="font-size:15px;font-weight:800">Notifications</div><div style="font-size:12px;color:var(--mute);font-weight:600">Only the useful ones</div></div>
+        <span style="width:50px;height:30px;border-radius:15px;background:var(--g);position:relative;display:block;flex:none"><span style="position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:12px;background:#FFFFFF"></span></span>
+      </div>
+      <div style="display:flex;gap:8px;margin:12px 0 0 56px;flex-wrap:wrap">
+        <span style="height:30px;border-radius:15px;background:var(--tint);color:var(--tintInk);border:1px solid var(--tintLine);box-sizing:border-box;padding:0 12px;display:flex;align-items:center;font-size:12px;font-weight:800">Class reminders</span>
+        <span style="height:30px;border-radius:15px;background:var(--tint);color:var(--tintInk);border:1px solid var(--tintLine);box-sizing:border-box;padding:0 12px;display:flex;align-items:center;font-size:12px;font-weight:800">Quiet-gym alerts</span>
+        <span style="height:30px;border-radius:15px;background:var(--card);border:1px solid var(--line);box-sizing:border-box;padding:0 12px;display:flex;align-items:center;font-size:12px;font-weight:700">Offers</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);padding:14px 16px">
+      <span style="width:42px;height:42px;border-radius:13px;background:var(--tint);color:var(--tintInk);display:grid;place-items:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span>
+      <div style="flex:1"><div style="font-size:15px;font-weight:800">Pass in Wallet and watch</div><div style="font-size:12px;color:var(--mute);font-weight:600">Get in without opening the app</div></div>
+      <span style="width:50px;height:30px;border-radius:15px;background:var(--toggleOff);position:relative;display:block;flex:none"><span style="position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:12px;background:var(--knob)"></span></span>
+    </div>
+  </div>
+  <a href="Home.html" style="margin-top:auto;height:56px;border-radius:16px;background:var(--g);color:var(--onG);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px">Finish</a>
+</div>
+
+</div>
+</div>
+
+
+</body>
+</html>

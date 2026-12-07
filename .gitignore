@@ -1,0 +1,47 @@
+# Local tool settings
+.claude/
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+api/*.db
+api/*.db-journal
+api/data/
+
+# Flutter / Dart
+app/.dart_tool/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/.pub-cache/
+app/.pub/
+app/coverage/
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/ephemeral/
+app/ios/Flutter/flutter_export_environment.sh
+app/ios/Runner/GeneratedPluginRegistrant.*
+app/ios/build/
+app/android/.gradle/
+app/android/local.properties
+app/android/app/build/
+app/android/build/
+app/android/key.properties
+app/android/**/GeneratedPluginRegistrant.java
+**/test/**/failures/
+
+# Editors
+.idea/
+*.iml
+.vscode/

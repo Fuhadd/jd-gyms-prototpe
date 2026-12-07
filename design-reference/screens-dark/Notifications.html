@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · Notifications</title>
+
+</head>
+<body>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.92}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+input::placeholder{color:var(--mute)}
+</style>
+
+<div style="--bg:#0F1110;--card:#181B19;--card2:#222623;--ink:#F1F3F1;--mute:#A0A7A0;--line:#2A2F2B;--g:#16C516;--onG:#0B0B0B;--gText:#5BE05B;--tint:#15301A;--tintInk:#A6EDA6;--tintLine:#24502C;--ok:#5BE05B;--warn:#FFC44D;--bad:#FF7A70;--badTint:#3A1C1A;--amber:#FFB020;--bar:#2E332F;--h1:#1E4A26;--h2:#2F8A2F;--toggleOff:#3A413A;--knob:#F1F3F1;--qr:#FFFFFF;--tab:#141715;--tabLine:#2A2F2B;--tabOff:#8F968F;--tabOn:#5BE05B;--tabPill:#15301A;--hero:#15301A;--onHero:#F1F3F1;--heroMute:#A6EDA6;--heroDeco:#1B3D21">
+<div style="width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;padding:60px 20px 0;position:relative;overflow:hidden;font-feature-settings:'tnum'">
+<div style="display:flex;align-items:center;gap:12px">
+  <a href="Home.html" aria-label="Back" style="width:42px;height:42px;border-radius:21px;background:var(--card);border:1px solid var(--line);box-sizing:border-box;display:grid;place-items:center;color:var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <h1 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-.025em;flex:1">Notifications</h1>
+  <a href="Settings.html" style="font-size:13px;font-weight:800;color:var(--gText)">Settings</a>
+</div>
+<div style="font-size:13px;font-weight:700;color:var(--mute);margin:22px 4px 8px">Today</div>
+<div style="border-radius:20px;background:var(--card);border:1px solid var(--line);padding:0 16px">
+  <a href="LiveGym.html" style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)">
+    <span style="width:38px;height:38px;border-radius:12px;background:var(--tint);color:var(--tintInk);display:grid;place-items:center;flex:none"><span style="width:10px;height:10px;border-radius:5px;background:var(--g)"></span></span>
+    <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:15px">Wigan is quiet now</b><span style="font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap">17:58</span></div><div style="font-size:13px;color:var(--mute);font-weight:600;margin-top:2px;line-height:1.4">38 people in. Good time to go.</div></div>
+    <span style="width:8px;height:8px;border-radius:4px;background:var(--g);margin-top:6px;flex:none"></span>
+  </a>
+  <a href="ClassDetail.html" style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)">
+    <span style="width:38px;height:38px;border-radius:12px;background:var(--tint);color:var(--tintInk);display:grid;place-items:center;flex:none;font-size:13px;font-weight:800">PR</span>
+    <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:15px">Cover for Bodypump</b><span style="font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap">14:20</span></div><div style="font-size:13px;color:var(--mute);font-weight:600;margin-top:2px;line-height:1.4">Priya is taking tonight's 19:15 class. Your space is safe.</div></div>
+    <span style="width:8px;height:8px;border-radius:4px;background:var(--g);margin-top:6px;flex:none"></span>
+  </a>
+  <a href="MyBookings.html" style="display:flex;gap:12px;padding:14px 0">
+    <span style="width:38px;height:38px;border-radius:12px;background:var(--card2);display:grid;place-items:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+    <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:15px">Up to #2 on the waitlist</b><span style="font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap">11:05</span></div><div style="font-size:13px;color:var(--mute);font-weight:600;margin-top:2px;line-height:1.4">JD Engine at 20:00. We'll book you in if a space opens.</div></div>
+  </a>
+</div>
+<div style="font-size:13px;font-weight:700;color:var(--mute);margin:20px 4px 8px">This week</div>
+<div style="border-radius:20px;background:var(--card);border:1px solid var(--line);padding:0 16px">
+  <a href="Rewards.html" style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)">
+    <span style="width:38px;height:38px;border-radius:12px;background:var(--card2);display:grid;place-items:center;flex:none;font-size:15px;font-weight:800">£</span>
+    <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:15px">You earned £2.00 JD Cash</b><span style="font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap">Sun</span></div><div style="font-size:13px;color:var(--mute);font-weight:600;margin-top:2px;line-height:1.4">For your 8-week streak. Nice.</div></div>
+  </a>
+  <a href="Payments.html" style="display:flex;gap:12px;padding:14px 0">
+    <span style="width:38px;height:38px;border-radius:12px;background:var(--card2);display:grid;place-items:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span>
+    <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:15px">Payment taken</b><span style="font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap">Mon</span></div><div style="font-size:13px;color:var(--mute);font-weight:600;margin-top:2px;line-height:1.4">£34.99 for PLUS+. Receipt in Payments.</div></div>
+  </a>
+</div>
+<nav style="position:absolute;left:0;right:0;bottom:0;height:88px;background:var(--tab);border-top:1px solid var(--tabLine);display:flex;justify-content:space-around;padding:10px 8px 0;box-sizing:border-box"><a href="Home.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--tabOn);font-size:12px;font-weight:800;width:72px"><span style="width:56px;height:30px;border-radius:15px;background:var(--tabPill);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a><a href="Classes.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--tabOff);font-size:12px;font-weight:600;width:72px"><span style="width:56px;height:30px;border-radius:15px;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Classes</a><a href="Rewards.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--tabOff);font-size:12px;font-weight:600;width:72px"><span style="width:56px;height:30px;border-radius:15px;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8S10.5 3 8 4s0 4 4 4zm0 0s1.5-5 4-4 0 4-4 4z"/></svg></span>Rewards</a><a href="Profile.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--tabOff);font-size:12px;font-weight:600;width:72px"><span style="width:56px;height:30px;border-radius:15px;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Profile</a></nav>
+</div>
+</div>
+
+
+</body>
+</html>
