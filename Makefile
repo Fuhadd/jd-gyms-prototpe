@@ -15,7 +15,7 @@ help:
 	@echo "make openapi      Export docs/openapi.json"
 
 api:
-	cd api && uv run uvicorn api.main:app --reload --host $(API_HOST) --port $(API_PORT)
+	cd api && uv run uvicorn api.main:create_app --factory --reload --host $(API_HOST) --port $(API_PORT)
 
 seed:
 	cd api && uv run python -m api.seed
