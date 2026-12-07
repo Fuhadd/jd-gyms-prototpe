@@ -49,3 +49,30 @@ def client(app) -> Iterator[TestClient]:
 def session(client) -> Iterator[Session]:
     with Session(db.get_engine()) as s:
         yield s
+
+
+def sign_in(client, email: str = "alex@example.com", device: str = "iPhone") -> dict:
+    """Run the magic-link flow and return the token response."""
+    res = client.post("/v1/auth/magic-link", json={"email": email})
+    assert res.status_code == 202, res.text
+    code = res.json()["dev_code"]
+    res = client.post(
+        "/v1/auth/verify",
+        json={"email": email, "code": code, "device": {"name": device, "platform": "ios"}},
+    )
+    assert res.status_code == 200, res.text
+    return res.json()
+
+
+def bearer(tokens: dict) -> dict:
+    return {"Authorization": f"Bearer {tokens['access_token']}"}
+
+
+@pytest.fixture
+def alex(client) -> dict:
+    return sign_in(client)
+
+
+@pytest.fixture
+def auth(alex) -> dict:
+    return bearer(alex)
