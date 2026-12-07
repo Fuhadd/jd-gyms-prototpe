@@ -92,3 +92,17 @@ def current(
 
 
 CurrentDep = Annotated[Current, Depends(current)]
+
+
+def optional_current(
+    session: SessionDep,
+    settings: SettingsDep,
+    creds: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
+) -> Current | None:
+    """Like `current`, but anonymous callers get None (for screens used before sign-in)."""
+    if creds is None or not creds.credentials:
+        return None
+    return current(session, settings, creds)
+
+
+OptionalCurrentDep = Annotated[Current | None, Depends(optional_current)]

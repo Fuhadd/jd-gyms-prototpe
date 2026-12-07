@@ -42,6 +42,7 @@ class Gym(SQLModel, table=True):
     hybrid_rigs_free: int = 2
     occupancy_updated_at: NaiveDatetime | None = None
     target_count: int | None = None  # dev trigger: drift towards this
+    target_until: NaiveDatetime | None = None
 
 
 class Plan(SQLModel, table=True):
