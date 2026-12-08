@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/beyond/presentation/live_activity_screen.dart';
+import '../../features/beyond/presentation/beyond_screen.dart';
+import '../../features/demo/presentation/demo_panel_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/support/presentation/contact_gym_screen.dart';
 import '../notifications/local_notifications.dart';
@@ -52,7 +55,6 @@ import '../../features/auth/presentation/welcome_screen.dart';
 import '../session/session.dart';
 import '../widgets/sheets.dart';
 import '../widgets/tab_shell.dart';
-import 'placeholder_screen.dart';
 import 'routes.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -98,17 +100,6 @@ GoRoute sheetRoute(String path, Widget Function(GoRouterState s) build) =>
         ),
       ),
     );
-
-GoRoute _todo(
-  String path,
-  String title, {
-  bool root = true,
-  String fallback = '/home',
-}) => _page(
-  path,
-  (_) => PlaceholderScreen(title, fallback: fallback),
-  root: root,
-);
 
 String? redirectFor(SessionState session, Uri uri) {
   final path = uri.path;
@@ -298,19 +289,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       _page(Routes.privacy, (_) => const PrivacyScreen()),
       _page(Routes.devices, (_) => const DevicesScreen()),
       _page(Routes.deleteAccount, (_) => const DeleteAccountScreen()),
-      _todo(Routes.demo, 'Demo panel', fallback: Routes.settings),
+      _page(Routes.demo, (_) => const DemoPanelScreen()),
       _page(Routes.support, (_) => const SupportScreen()),
       _page(Routes.feedback, (_) => const FeedbackScreen()),
-      _todo(
-        Routes.beyond,
-        'Wallet, watch and widgets',
-        fallback: Routes.profile,
-      ),
-      _todo(
-        Routes.liveActivity,
-        'Lock screen and alerts',
-        fallback: Routes.beyond,
-      ),
+      _page(Routes.beyond, (_) => const BeyondScreen()),
+      _page(Routes.liveActivity, (_) => const LiveActivityScreen()),
     ],
   );
   ref.onDispose(() {

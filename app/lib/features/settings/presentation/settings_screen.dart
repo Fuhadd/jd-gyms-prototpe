@@ -148,6 +148,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   showNotInPrototype(context, feature: 'Other languages'),
             ),
             ListRow(
+              label: 'Wallet, watch and widgets',
+              onTap: () => context.push(Routes.beyond),
+            ),
+            ListRow(
               label: 'Privacy and your data',
               onTap: () => context.push(Routes.privacy),
             ),
