@@ -3,7 +3,7 @@
 # save a screenshot. Usage: tool/shot.sh /classes out.png [light|dark]
 set -euo pipefail
 ROUTE="$1"; OUT="$2"; MODE="${3:-light}"
-APP=com.example.jdgymsconcept
+APP=com.jdgymsconcept.app
 xcrun simctl ui booted appearance "$MODE" >/dev/null
 DATA=$(xcrun simctl get_app_container booted "$APP" data)
 mkdir -p "$DATA/Documents"

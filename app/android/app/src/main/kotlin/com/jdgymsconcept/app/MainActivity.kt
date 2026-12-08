@@ -1,4 +1,4 @@
-package com.example.jdgymsconcept
+package com.jdgymsconcept.app
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

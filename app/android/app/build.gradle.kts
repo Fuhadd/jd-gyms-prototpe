@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.jdgymsconcept"
+    namespace = "com.jdgymsconcept.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -22,7 +22,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.jdgymsconcept"
+        applicationId = "com.jdgymsconcept.app"
         // Android 8.0 (API 26) and newer.
         minSdk = maxOf(26, flutter.minSdkVersion)
         targetSdk = flutter.targetSdkVersion
