@@ -9,9 +9,10 @@ import '../../progress/data/progress_repository.dart';
 import '../domain/class_models.dart';
 import '../domain/class_query.dart';
 import 'bookings_repository.dart';
+import '../../../core/util/clock.dart';
 
 DateTime _today() {
-  final n = DateTime.now();
+  final n = clockNow();
   return DateTime(n.year, n.month, n.day);
 }
 

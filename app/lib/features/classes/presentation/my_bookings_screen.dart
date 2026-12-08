@@ -9,10 +9,11 @@ import '../../../core/widgets/widgets.dart';
 import '../data/bookings_repository.dart';
 import '../domain/class_models.dart';
 import 'class_actions.dart';
+import '../../../core/util/clock.dart';
 
 String dayHeading(DateTime when) {
   final d = when.toLocal();
-  final now = DateTime.now();
+  final now = clockNow();
   final today = DateTime(now.year, now.month, now.day);
   final day = DateTime(d.year, d.month, d.day);
   final diff = day.difference(today).inDays;

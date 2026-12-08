@@ -1,3 +1,5 @@
+import 'clock.dart';
+
 /// Client-side checks that mirror the API, so most mistakes are caught before sending.
 /// The API checks again and its messages win.
 class Validators {
@@ -39,7 +41,7 @@ class Validators {
   static String? dateOfBirth(String v, {DateTime? today}) {
     final dt = parseDate(v);
     if (dt == null) return 'Enter your date of birth, like 14 / 03 / 1994.';
-    final now = today ?? DateTime.now();
+    final now = today ?? clockNow();
     if (!dt.isBefore(DateTime(now.year, now.month, now.day))) {
       return 'Enter a date in the past.';
     }
@@ -81,7 +83,7 @@ class Validators {
 
   static String? expiry(String v, {DateTime? today}) {
     final e = parseExpiry(v);
-    final now = today ?? DateTime.now();
+    final now = today ?? clockNow();
     if (e == null || e.$1 < 1 || e.$1 > 12) return 'Check the expiry date.';
     final year = 2000 + e.$2;
     if (year < now.year || (year == now.year && e.$1 < now.month)) {

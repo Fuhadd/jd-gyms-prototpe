@@ -14,6 +14,7 @@ import '../data/pass_repository.dart';
 import '../domain/pass_codes.dart';
 import '../domain/pass_models.dart';
 import 'pass_blocked.dart';
+import '../../../core/util/clock.dart';
 
 /// Keeps the screen at full brightness while mounted.
 mixin BrightScreen<T extends ConsumerStatefulWidget> on ConsumerState<T> {
@@ -133,7 +134,7 @@ class _PassScreenState extends ConsumerState<PassScreen> with BrightScreen {
     String? secret,
     int? deviceId,
   ) {
-    final now = DateTime.now();
+    final now = clockNow();
     final p = loaded?.value;
     final fromCache = loaded?.fromCache ?? true;
     final online = p != null && !fromCache && p.expiresAt.isAfter(now);

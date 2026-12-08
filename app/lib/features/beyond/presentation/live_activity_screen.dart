@@ -9,6 +9,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../classes/data/bookings_repository.dart';
 import '../../gyms/data/gyms_repository.dart';
 import '../../profile/data/member_repository.dart';
+import '../../../core/util/clock.dart';
 
 /// Previews of Live Activities, alerts and the pass in the Dynamic Island. Simulated.
 class LiveActivityScreen extends ConsumerWidget {
@@ -27,7 +28,7 @@ class LiveActivityScreen extends ConsumerWidget {
         .bookings
         .firstOrNull
         ?.klass;
-    final now = DateTime.now();
+    final now = clockNow();
     final mins = next?.startsAt.difference(now).inMinutes.clamp(0, 999);
     final day = DateFormat('EEEE d MMMM', 'en_GB').format(now);
     final clock = DateFormat('HH:mm').format(now);

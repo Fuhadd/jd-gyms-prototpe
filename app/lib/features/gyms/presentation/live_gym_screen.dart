@@ -8,6 +8,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../data/gyms_repository.dart';
 import '../domain/gym_models.dart';
+import '../../../core/util/clock.dart';
 
 (Color, Color) levelColours(AppTokens t, BusyLevel l) => switch (l) {
   BusyLevel.veryBusy => (t.bad, t.bad),
@@ -147,7 +148,7 @@ class _LiveBodyState extends ConsumerState<_LiveBody> {
                   const Spacer(),
                   EverySecond(
                     builder: (_) {
-                      final s = DateTime.now()
+                      final s = clockNow()
                           .difference(o.updatedAt)
                           .inSeconds
                           .clamp(0, 3600);

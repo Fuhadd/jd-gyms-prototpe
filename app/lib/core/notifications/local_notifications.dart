@@ -5,6 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
+import '../util/clock.dart';
 
 /// Notifications shown by the device itself: class reminders, waitlist offers and
 /// quiet-gym alerts. Each carries an app route as its payload, opened when tapped.
@@ -135,7 +136,7 @@ class DeviceNotifications implements LocalNotifications {
     required DateTime at,
     required String route,
   }) async {
-    if (!at.isAfter(DateTime.now())) return;
+    if (!at.isAfter(clockNow())) return;
     try {
       await _init();
       await _plugin.zonedSchedule(

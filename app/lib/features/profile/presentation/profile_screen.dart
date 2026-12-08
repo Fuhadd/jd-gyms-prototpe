@@ -293,8 +293,8 @@ class _MembershipCard extends ConsumerWidget {
                           ),
                         ),
                         SizedBox(
-                          width: 36,
-                          height: 36,
+                          width: 44,
+                          height: 44,
                           child: IconButton(
                             padding: EdgeInsets.zero,
                             tooltip: 'Copy referral code',

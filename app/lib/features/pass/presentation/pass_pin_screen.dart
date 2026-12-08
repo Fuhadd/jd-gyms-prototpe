@@ -11,6 +11,7 @@ import '../data/pass_repository.dart';
 import '../domain/pass_codes.dart';
 import 'pass_blocked.dart';
 import 'pass_screen.dart' show BrightScreen;
+import '../../../core/util/clock.dart';
 
 class PassPinScreen extends ConsumerStatefulWidget {
   const PassPinScreen({super.key});
@@ -57,7 +58,7 @@ class _PassPinScreenState extends ConsumerState<PassPinScreen>
         else if (creds != null)
           EverySecond(
             builder: (context) {
-              final now = DateTime.now();
+              final now = clockNow();
               final pin = PassCodes.pin(creds.passSecret, PassCodes.step(now));
               final left = PassCodes.secondsLeft(now);
               return _PinCard(pin: pin, secondsLeft: left, where: where);

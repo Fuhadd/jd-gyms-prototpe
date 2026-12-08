@@ -18,6 +18,7 @@ import '../../notifications/data/notifications_repository.dart';
 import '../../payments/presentation/payment_failed_card.dart';
 import '../../profile/data/member_repository.dart';
 import '../../progress/data/progress_repository.dart';
+import '../../../core/util/clock.dart';
 
 String greeting(DateTime now) => switch (now.hour) {
   < 12 => 'Morning',
@@ -47,7 +48,7 @@ class HomeScreen extends ConsumerWidget {
         ref.watch(notificationsProvider).valueOrNull?.value.unreadCount ?? 0;
     final first =
         m?.firstName ?? ref.watch(sessionProvider).credentials?.firstName ?? '';
-    final now = DateTime.now();
+    final now = clockNow();
     final offline = [
       member,
       occ,
@@ -355,6 +356,7 @@ class _LiveTile extends StatelessWidget {
             ],
           ),
           const Spacer(),
+          const SizedBox(height: 12),
           if (o == null)
             const Skeleton(height: 36, width: 60)
           else
@@ -387,6 +389,7 @@ class _WeekTile extends StatelessWidget {
         children: [
           Text('This week', style: AppText.small(t.mute)),
           const Spacer(),
+          const SizedBox(height: 12),
           if (done == null)
             const Skeleton(height: 36, width: 60)
           else
@@ -454,8 +457,8 @@ class _UpNext extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 58,
-            height: 58,
+            constraints: const BoxConstraints(minWidth: 58, minHeight: 58),
+            padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
               color: t.card,
               borderRadius: BorderRadius.circular(16),

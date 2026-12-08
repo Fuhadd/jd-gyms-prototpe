@@ -8,6 +8,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../data/classes_repository.dart';
 import '../domain/class_models.dart';
+import '../../../core/util/clock.dart';
 
 final waitlistEntryProvider = FutureProvider.autoDispose
     .family<WaitlistEntry, int>(
@@ -78,7 +79,7 @@ class _SpotOfferedScreenState extends ConsumerState<SpotOfferedScreen> {
             builder: (context) {
               final left = w.offerExpiresAt == null
                   ? 0
-                  : w.offerExpiresAt!.difference(DateTime.now()).inSeconds;
+                  : w.offerExpiresAt!.difference(clockNow()).inSeconds;
               final live = w.status == 'offered' && left > 0;
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

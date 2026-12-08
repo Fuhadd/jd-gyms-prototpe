@@ -6,6 +6,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/preview_colors.dart';
+import '../../../core/util/clock.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../classes/data/bookings_repository.dart';
 import '../../gyms/data/gyms_repository.dart';
@@ -292,7 +293,7 @@ class _Watch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tok;
-    final now = TimeOfDay.now();
+    final now = TimeOfDay.fromDateTime(clockNow());
     return Semantics(
       label: 'Watch preview showing your pass',
       excludeSemantics: true,

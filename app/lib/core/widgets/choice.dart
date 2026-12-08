@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'motion.dart';
 
 /// Round radio indicator: filled green with a tick when chosen, a hairline ring when not.
 class RadioDot extends StatelessWidget {
@@ -12,7 +13,7 @@ class RadioDot extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tok;
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
+      duration: Motion.of(context),
       width: size,
       height: size,
       decoration: BoxDecoration(
@@ -59,7 +60,7 @@ class ChoiceCard extends StatelessWidget {
       onTap: onTap,
       excludeSemantics: true,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
+        duration: Motion.of(context),
         constraints: BoxConstraints(minHeight: minHeight),
         decoration: BoxDecoration(
           color: selected ? t.tint : t.card,
@@ -112,7 +113,7 @@ class CheckRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
+                duration: Motion.of(context),
                 width: 22,
                 height: 22,
                 margin: const EdgeInsets.only(top: 1),

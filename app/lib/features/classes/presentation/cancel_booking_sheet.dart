@@ -9,6 +9,7 @@ import '../../../core/widgets/widgets.dart';
 import '../data/bookings_repository.dart';
 import '../data/classes_repository.dart';
 import '../domain/class_models.dart';
+import '../../../core/util/clock.dart';
 
 /// Cancel a booking. Shown as a sheet over the previous screen. After the free-cancel
 /// time it still cancels, but the API marks it late and the sheet says so first.
@@ -69,7 +70,7 @@ class _CancelBookingSheetState extends ConsumerState<CancelBookingSheet> {
     } else {
       final c = b.klass;
       final until = DateTime.tryParse(c.freeCancelUntil);
-      final late = until != null && DateTime.now().isAfter(until);
+      final late = until != null && clockNow().isAfter(until);
       body = [
         const SizedBox(height: 20),
         SheetIcon(

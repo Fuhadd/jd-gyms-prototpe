@@ -11,6 +11,7 @@ import '../domain/class_models.dart';
 import '../domain/class_query.dart';
 import 'class_filters_sheet.dart';
 import 'class_row.dart';
+import '../../../core/util/clock.dart';
 
 class ClassesScreen extends ConsumerStatefulWidget {
   const ClassesScreen({super.key, this.openFilters = false});
@@ -37,7 +38,7 @@ class _ClassesScreenState extends ConsumerState<ClassesScreen> {
     final q = ref.watch(classQueryProvider);
     final list = ref.watch(classesProvider(q));
     final upcoming = list.valueOrNull?.value.upcomingBookings;
-    final now = DateTime.now();
+    final now = clockNow();
     final today = DateTime(now.year, now.month, now.day);
     return AppPage(
       onRefresh: () async {
@@ -256,7 +257,7 @@ class _ClassList extends ConsumerWidget {
             : null,
       );
     }
-    final today = DateUtils.isSameDay(q.day, DateTime.now());
+    final today = DateUtils.isSameDay(q.day, clockNow());
     final groups = <String, List<GymClass>>{};
     for (final c in data.classes) {
       groups.putIfAbsent(c.partOfDay, () => []).add(c);

@@ -37,7 +37,13 @@ class AppCard extends StatelessWidget {
           : BorderSide(color: borderColor ?? t.line, width: borderWidth),
     );
     Widget body = Padding(padding: padding, child: child);
-    if (height != null) body = SizedBox(height: height, child: body);
+    // A minimum, so larger text grows the card instead of overflowing it.
+    if (height != null) {
+      body = ConstrainedBox(
+        constraints: BoxConstraints(minHeight: height!),
+        child: body,
+      );
+    }
     Widget card = Material(
       color: color ?? t.card,
       shape: shape,

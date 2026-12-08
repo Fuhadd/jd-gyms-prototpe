@@ -1,4 +1,4 @@
-.PHONY: help api seed test test-api test-app lint format openapi app-ios app-android goldens
+.PHONY: help api seed test test-api test-app lint format openapi app-ios app-android goldens integration
 
 IOS_DEVICE ?= iPhone 17 Pro
 ANDROID_AVD ?= Medium_Phone_API_36.1
@@ -11,6 +11,8 @@ help:
 	@echo "make app-ios      Boot the iOS simulator and run the app"
 	@echo "make app-android  Boot the Android emulator and run the app"
 	@echo "make test         Run backend and app tests"
+	@echo "make goldens      Regenerate the golden screenshots"
+	@echo "make integration  Run the end-to-end test on the iOS simulator (needs make api)"
 	@echo "make lint         ruff + flutter analyze"
 	@echo "make openapi      Export docs/openapi.json and docs/API.md"
 
@@ -41,6 +43,9 @@ openapi:
 
 goldens:
 	cd app && flutter test --update-goldens test/goldens
+
+integration:
+	cd app && flutter test integration_test -d "$(IOS_DEVICE)"
 
 app-ios:
 	open -a Simulator

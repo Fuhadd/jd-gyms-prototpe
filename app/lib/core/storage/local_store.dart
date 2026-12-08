@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:hive_ce/hive.dart';
+import '../util/clock.dart';
 
 /// A cached API response and when it was saved.
 class CachedJson {
@@ -39,7 +40,7 @@ class LocalStore {
 
   Future<void> writeCache(String key, Object? data) => _cache.put(
     key,
-    jsonEncode({'d': data, 't': DateTime.now().toUtc().toIso8601String()}),
+    jsonEncode({'d': data, 't': clockNow().toUtc().toIso8601String()}),
   );
 
   Future<void> clearCache() => _cache.clear();

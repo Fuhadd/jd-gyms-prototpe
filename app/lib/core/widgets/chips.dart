@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'motion.dart';
 
 /// Rounded chip. Unselected chips are card-coloured with a hairline; selected filter
 /// chips are tinted with a green border and a tick.
@@ -51,7 +52,7 @@ class AppChip extends StatelessWidget {
           child: Center(
             widthFactor: 1,
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
+              duration: Motion.of(context),
               height: height,
               padding: const EdgeInsets.symmetric(horizontal: 14),
               decoration: BoxDecoration(
@@ -158,7 +159,7 @@ class SegmentedChoice<T> extends StatelessWidget {
                   behavior: HitTestBehavior.opaque,
                   onTap: () => onChanged(options[i]),
                   child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
+                    duration: Motion.of(context),
                     height: 44,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(

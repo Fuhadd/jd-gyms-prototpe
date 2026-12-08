@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../theme/app_theme.dart';
+import 'motion.dart';
 
 /// 42pt round back button. Pops if there is somewhere to go back to, otherwise goes to
 /// [fallback] (useful when the screen was opened from a notification or link).
@@ -126,7 +127,7 @@ class StepProgress extends StatelessWidget {
                 if (i > 0) const SizedBox(width: 4),
                 Expanded(
                   child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
+                    duration: Motion.of(context),
                     height: 5,
                     decoration: BoxDecoration(
                       color: i < step ? t.g : t.bar,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/app_theme.dart';
+import 'motion.dart';
 
 /// Labelled input from the designs: the label sits inside the box, which gets a green
 /// border while focused and a red one with a message when there is an error.
@@ -76,55 +77,58 @@ class _AppTextFieldState extends State<AppTextField> {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        GestureDetector(
-          onTap: () => _focus.requestFocus(),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
-            decoration: BoxDecoration(
-              color: t.card,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: borderColor,
-                width: focused || hasError ? 1.5 : 1,
+        // Merged so the label is read with the field and the whole box is the target.
+        MergeSemantics(
+          child: GestureDetector(
+            onTap: () => _focus.requestFocus(),
+            child: AnimatedContainer(
+              duration: Motion.of(context),
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+              decoration: BoxDecoration(
+                color: t.card,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: borderColor,
+                  width: focused || hasError ? 1.5 : 1,
+                ),
               ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  widget.label,
-                  style: AppText.caption(
-                    labelColor,
-                  ).copyWith(fontWeight: FontWeight.w700),
-                ),
-                TextField(
-                  controller: widget.controller,
-                  focusNode: _focus,
-                  enabled: widget.enabled,
-                  autofocus: widget.autofocus,
-                  obscureText: widget.obscure,
-                  maxLines: widget.maxLines,
-                  minLines: 1,
-                  keyboardType: widget.keyboardType,
-                  textInputAction: widget.textInputAction,
-                  textCapitalization: widget.textCapitalization,
-                  onSubmitted: widget.onSubmitted,
-                  onChanged: widget.onChanged,
-                  autofillHints: widget.autofillHints,
-                  inputFormatters: widget.inputFormatters,
-                  cursorColor: t.g,
-                  style: AppText.body(t.ink, 16),
-                  decoration: InputDecoration(
-                    isDense: true,
-                    contentPadding: const EdgeInsets.only(top: 3, bottom: 2),
-                    border: InputBorder.none,
-                    hintText: widget.hint,
-                    hintStyle: AppText.lead(t.mute, 16).copyWith(height: 1.2),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    widget.label,
+                    style: AppText.caption(
+                      labelColor,
+                    ).copyWith(fontWeight: FontWeight.w700),
                   ),
-                ),
-              ],
+                  TextField(
+                    controller: widget.controller,
+                    focusNode: _focus,
+                    enabled: widget.enabled,
+                    autofocus: widget.autofocus,
+                    obscureText: widget.obscure,
+                    maxLines: widget.maxLines,
+                    minLines: 1,
+                    keyboardType: widget.keyboardType,
+                    textInputAction: widget.textInputAction,
+                    textCapitalization: widget.textCapitalization,
+                    onSubmitted: widget.onSubmitted,
+                    onChanged: widget.onChanged,
+                    autofillHints: widget.autofillHints,
+                    inputFormatters: widget.inputFormatters,
+                    cursorColor: t.g,
+                    style: AppText.body(t.ink, 16),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      contentPadding: const EdgeInsets.only(top: 3, bottom: 2),
+                      border: InputBorder.none,
+                      hintText: widget.hint,
+                      hintStyle: AppText.lead(t.mute, 16).copyWith(height: 1.2),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

@@ -92,12 +92,19 @@ GoRoute sheetRoute(String path, Widget Function(GoRouterState s) build) =>
         transitionDuration: const Duration(milliseconds: 250),
         reverseTransitionDuration: const Duration(milliseconds: 200),
         child: SheetRouteFrame(child: build(state)),
-        transitionsBuilder: (context, animation, _, child) => SlideTransition(
-          position: Tween(begin: const Offset(0, 1), end: Offset.zero).animate(
-            CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
-          ),
-          child: child,
-        ),
+        transitionsBuilder: (context, animation, _, child) =>
+            MediaQuery.maybeDisableAnimationsOf(context) ?? false
+            ? child
+            : SlideTransition(
+                position: Tween(begin: const Offset(0, 1), end: Offset.zero)
+                    .animate(
+                      CurvedAnimation(
+                        parent: animation,
+                        curve: Curves.easeOutCubic,
+                      ),
+                    ),
+                child: child,
+              ),
       ),
     );
 

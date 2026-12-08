@@ -39,8 +39,12 @@ class AppTheme {
       extensions: [t],
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
-          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
-          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.android: _ReducibleTransitions(
+            FadeForwardsPageTransitionsBuilder(),
+          ),
+          TargetPlatform.iOS: _ReducibleTransitions(
+            CupertinoPageTransitionsBuilder(),
+          ),
         },
       ),
       appBarTheme: AppBarTheme(
@@ -152,4 +156,28 @@ class AppText {
   );
   static TextStyle button([Color? c, double size = 16]) =>
       _s(size, FontWeight.w800, color: c);
+}
+
+/// Uses [inner] unless the system asks for reduced motion, then swaps pages instantly.
+class _ReducibleTransitions extends PageTransitionsBuilder {
+  const _ReducibleTransitions(this.inner);
+  final PageTransitionsBuilder inner;
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return child;
+    return inner.buildTransitions(
+      route,
+      context,
+      animation,
+      secondaryAnimation,
+      child,
+    );
+  }
 }
