@@ -63,6 +63,9 @@ class Routes {
   static const beyond = '/beyond';
   static const liveActivity = '/beyond/alerts';
 
+  /// Hidden demo panel, opened from the version line in Settings.
+  static const demo = '/demo';
+
   /// Reachable without signing in.
   static bool isPublic(String path) =>
       path == welcome ||

@@ -119,7 +119,7 @@ class _TierCard extends StatelessWidget {
   }
 }
 
-class _Step extends StatelessWidget {
+class _Step extends StatelessWidget with FullWidthRow {
   const _Step(this.n, this.text);
   final int n;
   final String text;

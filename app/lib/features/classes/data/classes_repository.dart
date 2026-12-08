@@ -53,6 +53,25 @@ final addToCalendarProvider = NotifierProvider<FlagNotifier, bool>(
 
 int reminderId(int classId) => 100000 + classId;
 
+/// Settings: remind an hour before each booked class.
+final classRemindersProvider = NotifierProvider<FlagNotifier, bool>(
+  () => FlagNotifier('reminders', fallback: true),
+);
+
+/// Schedules the local reminder an hour before [c], if reminders are on.
+Future<void> scheduleClassReminder(Ref ref, GymClass c) async {
+  if (!ref.read(classRemindersProvider)) return;
+  await ref
+      .read(localNotificationsProvider)
+      .schedule(
+        reminderId(c.id),
+        '${c.name} at ${c.timeLabel}',
+        '${c.studio}. Check how busy the gym is before you go.',
+        at: c.startsAt.subtract(const Duration(hours: 1)),
+        route: '/classes/${c.id}',
+      );
+}
+
 class ClassesRepository {
   ClassesRepository(this._ref);
   final Ref _ref;
@@ -76,15 +95,7 @@ class ClassesRepository {
 
   /// Calendar entry and a reminder an hour before, as the designs promise.
   Future<void> _afterBooking(GymClass c) async {
-    await _ref
-        .read(localNotificationsProvider)
-        .schedule(
-          reminderId(c.id),
-          '${c.name} at ${c.timeLabel}',
-          '${c.studio}. Check how busy the gym is before you go.',
-          at: c.startsAt.subtract(const Duration(hours: 1)),
-          route: '/classes/${c.id}',
-        );
+    await scheduleClassReminder(_ref, c);
     if (_ref.read(addToCalendarProvider)) {
       await _ref
           .read(deviceActionsProvider)

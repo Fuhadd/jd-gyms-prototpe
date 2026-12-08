@@ -166,7 +166,7 @@ class _ShareTile extends StatelessWidget {
   }
 }
 
-class _FriendRow extends StatelessWidget {
+class _FriendRow extends StatelessWidget with FullWidthRow {
   const _FriendRow({required this.f});
   final Friend f;
 

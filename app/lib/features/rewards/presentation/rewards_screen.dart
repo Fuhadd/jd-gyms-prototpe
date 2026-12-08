@@ -185,7 +185,7 @@ class _HeroButton extends StatelessWidget {
   }
 }
 
-class _EarnRow extends StatelessWidget {
+class _EarnRow extends StatelessWidget with FullWidthRow {
   const _EarnRow({required this.task});
   final EarnTask task;
 

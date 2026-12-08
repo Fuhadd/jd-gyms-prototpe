@@ -82,6 +82,9 @@ class SectionHeading extends StatelessWidget {
   }
 }
 
+/// Marks a row that pads itself, so [GroupCard] puts it edge to edge like [ListRow].
+mixin FullWidthRow on Widget {}
+
 /// A card holding rows separated by hairlines, as in Settings and Profile.
 class GroupCard extends StatelessWidget {
   const GroupCard({super.key, required this.children, this.padding = 16});
@@ -106,7 +109,9 @@ class GroupCard extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: padding),
                 child: Divider(height: 1, thickness: 1, color: t.line),
               ),
-            if (children[i] is ListRow || children[i] is ToggleRow)
+            if (children[i] is ListRow ||
+                children[i] is ToggleRow ||
+                children[i] is FullWidthRow)
               children[i]
             else
               Padding(

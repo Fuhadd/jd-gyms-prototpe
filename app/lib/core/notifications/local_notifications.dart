@@ -167,6 +167,7 @@ class DeviceNotifications implements LocalNotifications {
 class FakeNotifications implements LocalNotifications {
   final shown = <(int, String, String)>[];
   final scheduled = <int, (String, DateTime, String)>{};
+  final cancelled = <int>[];
   final _taps = StreamController<String>.broadcast();
   bool permissionAsked = false;
 
@@ -194,7 +195,10 @@ class FakeNotifications implements LocalNotifications {
     required String route,
   }) async => scheduled[id] = (title, at, route);
   @override
-  Future<void> cancel(int id) async => scheduled.remove(id);
+  Future<void> cancel(int id) async {
+    cancelled.add(id);
+    scheduled.remove(id);
+  }
 }
 
 final localNotificationsProvider = Provider<LocalNotifications>(

@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/membership/presentation/cancel_done_screen.dart';
+import '../../features/membership/presentation/cancel_screen.dart';
+import '../../features/settings/presentation/delete_account_screen.dart';
+import '../../features/settings/presentation/devices_screen.dart';
+import '../../features/settings/presentation/privacy_screen.dart';
+import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/payments/presentation/payment_failed_screen.dart';
 import '../../features/payments/presentation/payment_method_screen.dart';
 import '../../features/payments/presentation/payments_screen.dart';
@@ -226,11 +232,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               _page(Routes.profile, (_) => const ProfileScreen(), root: false),
-              _todo(
+              _page(
                 Routes.settings,
-                'Settings',
+                (_) => const SettingsScreen(),
                 root: false,
-                fallback: Routes.profile,
               ),
               _todo(Routes.help, 'Help', root: false, fallback: Routes.profile),
               _page(Routes.refer, (_) => const ReferScreen(), root: false),
@@ -275,15 +280,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       _page(Routes.freezeDone, (_) => const FreezeDoneScreen()),
       _page(Routes.payments, (_) => const PaymentsScreen()),
       _page(Routes.paymentMethod, (_) => const PaymentMethodScreen()),
-      _todo(Routes.cancel, 'Cancel', fallback: Routes.profile),
-      _todo(
-        Routes.cancelDone,
-        'Membership cancelled',
-        fallback: Routes.profile,
-      ),
-      _todo(Routes.privacy, 'Privacy', fallback: Routes.settings),
-      _todo(Routes.devices, 'Signed-in devices', fallback: Routes.settings),
-      _todo(Routes.deleteAccount, 'Delete account', fallback: Routes.privacy),
+      _page(Routes.cancel, (_) => const CancelScreen()),
+      _page(Routes.cancelDone, (_) => const CancelDoneScreen()),
+      _page(Routes.privacy, (_) => const PrivacyScreen()),
+      _page(Routes.devices, (_) => const DevicesScreen()),
+      _page(Routes.deleteAccount, (_) => const DeleteAccountScreen()),
+      _todo(Routes.demo, 'Demo panel', fallback: Routes.settings),
       _todo(Routes.support, 'Support', fallback: Routes.help),
       _todo(Routes.feedback, 'App feedback', fallback: Routes.help),
       _todo(

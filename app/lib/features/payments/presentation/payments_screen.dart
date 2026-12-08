@@ -163,7 +163,7 @@ class _Body extends ConsumerWidget {
   }
 }
 
-class _PaymentRow extends ConsumerStatefulWidget {
+class _PaymentRow extends ConsumerStatefulWidget with FullWidthRow {
   const _PaymentRow({required this.p});
   final PaymentRow p;
 
