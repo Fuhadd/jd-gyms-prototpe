@@ -1,4 +1,5 @@
 import 'package:add_2_calendar/add_2_calendar.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -15,6 +16,7 @@ abstract class DeviceActions {
   });
   Future<void> share(String text, {String? subject});
   Future<bool> openUrl(Uri uri);
+  Future<void> copy(String text);
 }
 
 class PhoneActions implements DeviceActions {
@@ -59,12 +61,20 @@ class PhoneActions implements DeviceActions {
       return false;
     }
   }
+
+  @override
+  Future<void> copy(String text) =>
+      Clipboard.setData(ClipboardData(text: text));
 }
 
 class FakeDeviceActions implements DeviceActions {
   final calendar = <String>[];
   final shared = <String>[];
   final opened = <Uri>[];
+  final copied = <String>[];
+
+  @override
+  Future<void> copy(String text) async => copied.add(text);
 
   @override
   Future<bool> addToCalendar({

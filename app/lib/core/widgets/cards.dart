@@ -219,3 +219,39 @@ class Segments extends StatelessWidget {
     );
   }
 }
+
+/// A rounded progress bar on the `bar` track.
+class ProgressBar extends StatelessWidget {
+  const ProgressBar({
+    super.key,
+    required this.value,
+    this.height = 6,
+    this.color,
+  });
+
+  final double value;
+  final double height;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tok;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(height / 2),
+      child: LinearProgressIndicator(
+        value: value.clamp(0, 1).toDouble(),
+        minHeight: height,
+        color: color ?? t.g,
+        backgroundColor: t.bar,
+      ),
+    );
+  }
+}
+
+/// Parses an API colour such as "#E3B23C"; null when it isn't one.
+Color? colorFromHex(String? hex) {
+  final h = hex?.replaceFirst('#', '');
+  if (h == null || h.length != 6) return null;
+  final v = int.tryParse(h, radix: 16);
+  return v == null ? null : Color(0xFF000000 | v);
+}

@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/rewards/presentation/refer_screen.dart';
+import '../../features/rewards/presentation/offer_detail_screen.dart';
+import '../../features/rewards/presentation/link_status_screen.dart';
+import '../../features/rewards/presentation/rewards_screen.dart';
+import '../../features/progress/presentation/progress_screen.dart';
 import '../../features/classes/presentation/cancel_booking_sheet.dart';
 import '../../features/classes/presentation/spot_offered_screen.dart';
 import '../../features/classes/presentation/rate_class_screen.dart';
@@ -148,7 +153,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                 (s) => GymInfoScreen(gymId: s.pathParameters['gymId']!),
                 root: false,
               ),
-              _todo(Routes.progress, 'Progress', root: false),
+              _page(
+                Routes.progress,
+                (_) => const ProgressScreen(),
+                root: false,
+              ),
               _todo(
                 Routes.paymentFailed,
                 "Payment didn't go through",
@@ -193,18 +202,16 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              _todo(Routes.rewards, 'Rewards', root: false),
-              _todo(
+              _page(Routes.rewards, (_) => const RewardsScreen(), root: false),
+              _page(
                 Routes.linkStatus,
-                'JD Status',
+                (_) => const LinkStatusScreen(),
                 root: false,
-                fallback: Routes.rewards,
               ),
-              _todo(
+              _page(
                 '/rewards/offers/:id',
-                'Offer',
+                (s) => OfferDetailScreen(id: s.pathParameters['id']!),
                 root: false,
-                fallback: Routes.rewards,
               ),
             ],
           ),
@@ -218,12 +225,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 fallback: Routes.profile,
               ),
               _todo(Routes.help, 'Help', root: false, fallback: Routes.profile),
-              _todo(
-                Routes.refer,
-                'Refer a friend',
-                root: false,
-                fallback: Routes.profile,
-              ),
+              _page(Routes.refer, (_) => const ReferScreen(), root: false),
             ],
           ),
         ],
