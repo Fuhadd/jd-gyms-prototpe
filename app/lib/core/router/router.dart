@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/support/presentation/contact_gym_screen.dart';
+import '../notifications/local_notifications.dart';
 import '../../features/support/presentation/feedback_screen.dart';
 import '../../features/support/presentation/support_screen.dart';
 import '../../features/support/presentation/help_screen.dart';
@@ -155,7 +157,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               _page(Routes.home, (_) => const HomeScreen(), root: false),
-              _todo(Routes.notifications, 'Notifications', root: false),
+              _page(
+                Routes.notifications,
+                (_) => const NotificationsScreen(),
+                root: false,
+              ),
               _page(
                 Routes.gymFinder,
                 (_) => const GymFinderScreen(),
@@ -310,6 +316,13 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(() {
     router.dispose();
     refresh.dispose();
+  });
+  // Tapped device notifications open their route; so does one that launched the app.
+  final notifications = ref.read(localNotificationsProvider);
+  final taps = notifications.taps.listen(router.push);
+  ref.onDispose(taps.cancel);
+  notifications.launchRoute().then((r) {
+    if (r != null && r.startsWith('/')) router.push(r);
   });
   return router;
 });

@@ -9,6 +9,7 @@ import '../../../core/session/session.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../classes/data/bookings_repository.dart';
+import '../../classes/data/classes_repository.dart';
 import '../../classes/domain/class_models.dart';
 import '../../gyms/data/gyms_repository.dart';
 import '../../gyms/domain/gym_models.dart';
@@ -41,6 +42,7 @@ class HomeScreen extends ConsumerWidget {
         .valueOrNull
         ?.value
         .paymentFailed;
+    final toRate = ref.watch(pendingRatingProvider).valueOrNull?.klass;
     final unread =
         ref.watch(notificationsProvider).valueOrNull?.value.unreadCount ?? 0;
     final first =
@@ -72,6 +74,7 @@ class HomeScreen extends ConsumerWidget {
         ..invalidate(progressProvider)
         ..invalidate(bookingsProvider)
         ..invalidate(membershipProvider)
+        ..invalidate(pendingRatingProvider)
         ..invalidate(notificationsProvider);
       try {
         await ref.read(memberProvider.future);
@@ -184,6 +187,10 @@ class HomeScreen extends ConsumerWidget {
             ),
             loading: () => const Skeleton(height: 86, radius: 22),
           ),
+          if (toRate != null) ...[
+            const SizedBox(height: 10),
+            _RatePrompt(klass: toRate),
+          ],
           const SizedBox(height: 10),
           if (occ.valueOrNull != null)
             _HybridRow(hybrid: occ.valueOrNull!.value.hybrid, gymId: gymId),
@@ -523,6 +530,47 @@ class _HybridRow extends StatelessWidget {
             free == 0 ? 'Full' : 'Free',
             style: AppText.smallStrong(free == 0 ? t.warn : t.ok, 12),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Asks about a class the member just finished, until they rate it.
+class _RatePrompt extends StatelessWidget {
+  const _RatePrompt({required this.klass});
+  final GymClass klass;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tok;
+    return TintCard(
+      radius: 20,
+      onTap: () => context.push(Routes.rateClass(klass.id)),
+      semanticLabel: 'How was ${klass.name}? Rate it',
+      child: Row(
+        children: [
+          const ExcludeSemantics(
+            child: Text('🙂', style: TextStyle(fontSize: 26)),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'How was ${klass.name}?',
+                  style: AppText.bodyStrong(t.ink),
+                ),
+                Text(
+                  'Two taps helps ${klass.instructor} and the team.',
+                  style: AppText.small(t.tintInk),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text('Rate', style: AppText.smallStrong(t.gText, 14)),
         ],
       ),
     );
