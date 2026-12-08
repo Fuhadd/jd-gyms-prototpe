@@ -1,0 +1,54 @@
+{
+ "balance": {
+  "pence": 1840,
+  "display": "£18.40"
+ },
+ "blurb": "Spend at JD and 100+ brands · up to 10% back",
+ "tier": {
+  "name": "Gold",
+  "colour": "#E3B23C",
+  "year": 2026,
+  "progress": 0.72,
+  "progress_label": "Kept for 2026 · 72% of the way to keeping it for 2027"
+ },
+ "link": {
+  "linked": true,
+  "email": "alex@example.com",
+  "detail": "Linked 3 March · syncs every visit"
+ },
+ "earn_tasks": [
+  {
+   "id": "weekly-visits",
+   "title": "4 visits this week",
+   "progress": 0.25,
+   "subtitle": null,
+   "reward": {
+    "pence": 50,
+    "display": "+£0.50"
+   },
+   "route": null
+  },
+  {
+   "id": "streak-8",
+   "title": "8-week streak",
+   "progress": 0.75,
+   "subtitle": null,
+   "reward": {
+    "pence": 200,
+    "display": "+£2.00"
+   },
+   "route": null
+  },
+  {
+   "id": "refer",
+   "title": "Bring a friend",
+   "progress": null,
+   "subtitle": "They get a free day pass",
+   "reward": {
+    "pence": 500,
+    "display": "+£5.00"
+   },
+   "route": "/rewards/refer"
+  }
+ ]
+}

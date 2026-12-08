@@ -1,0 +1,18 @@
+{
+ "id": "kit-20",
+ "headline": "20% off",
+ "title": "Training kit at JD",
+ "kind": "code",
+ "featured": true,
+ "subtitle": "Training kit for members",
+ "source_line": "JD · in store and online",
+ "code": "JDGYM-4X9P",
+ "terms": [
+  "Training clothing, shoes and accessories",
+  "One use per member, can't be combined",
+  "You still earn JD Cash on what you spend"
+ ],
+ "ends_on": "2026-12-31",
+ "ends_label": "31 December",
+ "shop_url": "https://example.com/shop"
+}

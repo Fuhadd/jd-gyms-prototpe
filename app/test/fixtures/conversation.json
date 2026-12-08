@@ -1,0 +1,20 @@
+{
+ "title": "Member support",
+ "status": "Online · replies in about 3 min",
+ "topics": [
+  "Gym access",
+  "Payments",
+  "Classes",
+  "Feedback"
+ ],
+ "messages": [
+  {
+   "id": 1,
+   "sender": "agent",
+   "text": "Hi Alex, you're through to member support. How can we help?",
+   "card": null,
+   "created_at": "2026-12-08T00:35:13.389395Z",
+   "time_label": "Today 00:35"
+  }
+ ]
+}

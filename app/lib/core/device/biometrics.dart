@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:local_auth/local_auth.dart';
 
+import 'device_info.dart';
+
 enum BiometricResult { success, cancelled, unavailable, failed }
 
 /// Face ID, Touch ID or Android biometrics, behind an interface so tests can fake it.
@@ -61,4 +63,11 @@ final biometricsProvider = Provider<Biometrics>((ref) => DeviceBiometrics());
 
 final biometricLabelProvider = FutureProvider<String>(
   (ref) => ref.watch(biometricsProvider).label(),
+);
+
+/// The biometric name for button text, with a platform default while it loads.
+final biometricLabelText = Provider<String>(
+  (ref) =>
+      ref.watch(biometricLabelProvider).valueOrNull ??
+      (isIOS ? 'Face ID' : 'fingerprint'),
 );

@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/join/presentation/join_details_screen.dart';
+import '../../features/join/presentation/join_done_screen.dart';
+import '../../features/join/presentation/join_gym_screen.dart';
+import '../../features/join/presentation/join_pay_screen.dart';
+import '../../features/join/presentation/join_plan_screen.dart';
+import '../../features/join/presentation/setup_screen.dart';
 import '../../features/auth/presentation/check_email_screen.dart';
 import '../../features/auth/presentation/verify_link_screen.dart';
 import '../../features/auth/presentation/welcome_screen.dart';
@@ -70,11 +76,14 @@ String? safeNext(String? next) {
   return Routes.isPublic(Uri.parse(next).path) ? null : next;
 }
 
+/// Debug builds only: a route to open first, for screenshots (see docs/DEMO.md).
+final startRouteProvider = Provider<String?>((ref) => null);
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = _SessionListenable(ref);
   final router = GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: Routes.home,
+    initialLocation: ref.read(startRouteProvider) ?? Routes.home,
     refreshListenable: refresh,
     debugLogDiagnostics: false,
     redirect: (context, state) =>
@@ -168,12 +177,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         Routes.verifyLink,
         (s) => VerifyLinkScreen(token: s.uri.queryParameters['token']),
       ),
-      _todo(Routes.joinGym, 'Choose your gym', fallback: Routes.welcome),
-      _todo(Routes.joinPlan, 'Choose a plan', fallback: Routes.joinGym),
-      _todo(Routes.joinDetails, 'Your details', fallback: Routes.joinPlan),
-      _todo(Routes.joinPay, 'Payment', fallback: Routes.joinDetails),
-      _todo(Routes.joinDone, "You're a member"),
-      _todo(Routes.setup, 'Set up'),
+      _page(Routes.joinGym, (_) => const JoinGymScreen()),
+      _page(Routes.joinPlan, (_) => const JoinPlanScreen()),
+      _page(Routes.joinDetails, (_) => const JoinDetailsScreen()),
+      _page(Routes.joinPay, (_) => const JoinPayScreen()),
+      _page(Routes.joinDone, (_) => const JoinDoneScreen()),
+      _page(Routes.setup, (_) => const SetupScreen()),
       _todo(Routes.pass, 'Entry pass'),
       _todo(Routes.passPin, 'Entry PIN', fallback: Routes.pass),
       _todo(Routes.classFilters, 'Filter classes', fallback: Routes.classes),

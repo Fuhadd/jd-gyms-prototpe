@@ -1,0 +1,32 @@
+[
+ {
+  "id": 3,
+  "name": "Test",
+  "kind": "phone",
+  "platform": "ios",
+  "detail": "Wigan · active now",
+  "last_active_at": "2026-12-08T00:40:13.692046Z",
+  "stale": false,
+  "current": true
+ },
+ {
+  "id": 1,
+  "name": "Apple Watch",
+  "kind": "watch",
+  "platform": "watchos",
+  "detail": "Paired with this iPhone · today",
+  "last_active_at": "2026-12-07T22:40:13.389395Z",
+  "stale": false,
+  "current": false
+ },
+ {
+  "id": 2,
+  "name": "iPad",
+  "kind": "tablet",
+  "platform": "ipados",
+  "detail": "Last active 3 months ago",
+  "last_active_at": "2026-09-07T00:40:13.389395Z",
+  "stale": true,
+  "current": false
+ }
+]

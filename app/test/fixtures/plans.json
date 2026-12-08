@@ -1,0 +1,39 @@
+[
+ {
+  "id": "plus",
+  "name": "PLUS+",
+  "price": {
+   "pence": 3499,
+   "display": "£34.99"
+  },
+  "price_label": "£34.99 a month",
+  "tagline": "Most popular",
+  "features": [
+   "Train at 100+ JD Gyms",
+   "Book classes in the app",
+   "Hybrid Training Zone",
+   "Bring a friend"
+  ],
+  "excluded": [],
+  "all_gyms": true,
+  "joinable_in_app": true
+ },
+ {
+  "id": "home",
+  "name": "Wigan only",
+  "price": {
+   "pence": null,
+   "display": "Price set by your gym"
+  },
+  "price_label": "Price set by your gym",
+  "tagline": "Your home gym, any time",
+  "features": [
+   "Wigan, all classes there"
+  ],
+  "excluded": [
+   "No access to other JD Gyms"
+  ],
+  "all_gyms": false,
+  "joinable_in_app": false
+ }
+]

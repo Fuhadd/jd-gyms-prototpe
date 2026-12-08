@@ -1,0 +1,86 @@
+[
+ {
+  "id": "gate-wont-read",
+  "category": "Getting in",
+  "title": "The gate won't read my pass",
+  "body": "Turn your screen brightness up (the pass does this for you) and hold the phone about 10 cm from the reader. If it still won't read, tap 'Show PIN instead' and type the six-digit PIN on the keypad. Your pass and PIN both work offline.",
+  "top": true
+ },
+ {
+  "id": "other-gyms",
+  "category": "Getting in",
+  "title": "Can I use other JD Gyms?",
+  "body": "On PLUS+ you can train at any of 100+ JD Gyms. Use Find a gym to see how busy each one is right now.",
+  "top": true
+ },
+ {
+  "id": "when-charged",
+  "category": "Payments",
+  "title": "When will I be charged?",
+  "body": "You pay on the same date each month. Payments and receipts in your profile shows the date and amount of your next payment.",
+  "top": true
+ },
+ {
+  "id": "offline-pass",
+  "category": "Getting in",
+  "title": "Does my pass work without signal?",
+  "body": "Yes. Once you've signed in, the app can make entry codes without a connection. Look for 'Offline ready' on the pass.",
+  "top": false
+ },
+ {
+  "id": "charged-twice",
+  "category": "Payments",
+  "title": "I've been charged twice",
+  "body": "Open the support chat and tell us. We can see your payments and refund a duplicate straight away.",
+  "top": false
+ },
+ {
+  "id": "update-card",
+  "category": "Payments",
+  "title": "Change how I pay",
+  "body": "Go to Profile, Payments and receipts, then Change. Card details go straight to the payment provider.",
+  "top": false
+ },
+ {
+  "id": "book-class",
+  "category": "Classes",
+  "title": "How do I book a class?",
+  "body": "Open Classes, pick a day and tap Book. If a class is full, join the waitlist and we'll offer you a space if one opens up. You'll have 15 minutes to claim it.",
+  "top": false
+ },
+ {
+  "id": "cancel-class",
+  "category": "Classes",
+  "title": "Cancelling a class",
+  "body": "You can cancel free until 2 hours before the class starts. After that you can still cancel in the app, and it's recorded as a late cancellation. Your space goes to the next person waiting.",
+  "top": false
+ },
+ {
+  "id": "freeze",
+  "category": "Freeze & cancel",
+  "title": "Freezing my membership",
+  "body": "Freeze for 1 to 3 months from Profile. The freeze starts on your next billing date and you won't pay anything while it's frozen. Your streak pauses too.",
+  "top": false
+ },
+ {
+  "id": "cancel-membership",
+  "category": "Freeze & cancel",
+  "title": "Cancelling my membership",
+  "body": "Cancel in the app from Profile. Your membership runs to the end of the period you've paid for, with nothing more to pay.",
+  "top": false
+ },
+ {
+  "id": "your-data",
+  "category": "Your data",
+  "title": "Download or delete my data",
+  "body": "Settings, Privacy and your data lets you download a copy of your data or delete your account. You can delete your account once your membership is cancelled.",
+  "top": false
+ },
+ {
+  "id": "app-problems",
+  "category": "App problems",
+  "title": "The app isn't working properly",
+  "body": "Check you're on the latest version, then try signing out and in again. You can send us app feedback from Help.",
+  "top": false
+ }
+]

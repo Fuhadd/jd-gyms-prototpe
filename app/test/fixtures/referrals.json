@@ -1,0 +1,43 @@
+{
+ "code": "ALEX-7Q2K",
+ "headline": "Give a free day, get £5.",
+ "blurb": "Your friend trains free for a day. When they join, you get £5 JD Cash.",
+ "share_text": "Train free for a day at JD Gyms with my code ALEX-7Q2K: https://example.com/join?ref=ALEX-7Q2K",
+ "share_url": "https://example.com/join?ref=ALEX-7Q2K",
+ "earned": {
+  "pence": 1000,
+  "display": "£10.00"
+ },
+ "friends": [
+  {
+   "name": "Sam K.",
+   "initials": "SK",
+   "status": "joined",
+   "detail": "Joined in October",
+   "reward": {
+    "pence": 500,
+    "display": "+£5.00"
+   }
+  },
+  {
+   "name": "Jordan L.",
+   "initials": "JL",
+   "status": "joined",
+   "detail": "Joined in November",
+   "reward": {
+    "pence": 500,
+    "display": "+£5.00"
+   }
+  },
+  {
+   "name": "Riley P.",
+   "initials": "RP",
+   "status": "pending",
+   "detail": "Used their free day · not joined yet",
+   "reward": {
+    "pence": 0,
+    "display": "£0.00"
+   }
+  }
+ ]
+}

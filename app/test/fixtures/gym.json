@@ -1,0 +1,31 @@
+{
+ "id": "wigan",
+ "name": "JD Gyms Wigan",
+ "town": "Wigan",
+ "address": "Robin Park, Wigan",
+ "lat": 53.5448,
+ "lon": -2.6537,
+ "distance_mi": 0.7,
+ "distance_label": "0.7 mi",
+ "opening": "Open 24/7",
+ "count": 8,
+ "capacity": 260,
+ "level": "quiet",
+ "level_label": "Quiet",
+ "is_home": true,
+ "phone": "01632 960000",
+ "email": "wigan@example.com",
+ "staffed_weekdays": "Mon–Fri 09:00–21:00",
+ "staffed_weekend": "10:00–16:00",
+ "staffed_now": false,
+ "staffed_today": "09:00 – 21:00",
+ "facilities": [
+  "Hybrid Training Zone",
+  "Free weights",
+  "Class studio",
+  "Spin studio",
+  "Changing rooms",
+  "Free parking"
+ ],
+ "usually_busy_from": "15:00"
+}

@@ -1,0 +1,27 @@
+{
+ "id": 1,
+ "full_name": "Alex Morgan",
+ "first_name": "Alex",
+ "initials": "AM",
+ "email": "alex@example.com",
+ "mobile": "07700 900123",
+ "date_of_birth": "1994-03-14",
+ "date_of_birth_label": "14 March 1994",
+ "address": "12 Example Street, Wigan WN1 1AA",
+ "emergency_contact": {
+  "name": "Sam Morgan",
+  "relation": "Partner",
+  "phone": "07700 900456"
+ },
+ "member_number": "JD 1048 2231",
+ "home_gym": {
+  "id": "wigan",
+  "name": "Wigan"
+ },
+ "referral_code": "ALEX-7Q2K",
+ "weekly_goal": 4,
+ "marketing_opt_in": true,
+ "face_id_enabled": true,
+ "wallet_enabled": false,
+ "setup_done": true
+}

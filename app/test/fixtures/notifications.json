@@ -1,0 +1,65 @@
+{
+ "unread_count": 3,
+ "groups": [
+  {
+   "label": "This week",
+   "items": [
+    {
+     "id": 1,
+     "kind": "quiet",
+     "title": "Wigan is quiet now",
+     "body": "38 people in. Good time to go.",
+     "created_at": "2026-12-07T23:40:13.389395Z",
+     "time_label": "Mon",
+     "read": false,
+     "route": "/gyms/wigan/live",
+     "badge": null
+    },
+    {
+     "id": 2,
+     "kind": "cover",
+     "title": "Cover for Bodypump",
+     "body": "Priya is taking the 19:15 class. Your space is safe.",
+     "created_at": "2026-12-07T21:40:13.389395Z",
+     "time_label": "Mon",
+     "read": false,
+     "route": "/classes/44",
+     "badge": "PR"
+    },
+    {
+     "id": 3,
+     "kind": "waitlist",
+     "title": "Up to #2 on the waitlist",
+     "body": "JD Engine at 20:00. We'll offer you a space if one opens.",
+     "created_at": "2026-12-07T18:40:13.389395Z",
+     "time_label": "Mon",
+     "read": false,
+     "route": "/bookings",
+     "badge": null
+    },
+    {
+     "id": 4,
+     "kind": "cash",
+     "title": "You earned £2.00 JD Cash",
+     "body": "A streak bonus for training every week. Nice.",
+     "created_at": "2026-12-06T18:40:13.389395Z",
+     "time_label": "Sun",
+     "read": true,
+     "route": "/rewards",
+     "badge": "£"
+    },
+    {
+     "id": 5,
+     "kind": "payment",
+     "title": "Payment taken",
+     "body": "£34.99 for PLUS+. Receipt in Payments.",
+     "created_at": "2026-12-02T04:40:13.389395Z",
+     "time_label": "Wed",
+     "read": true,
+     "route": "/payments",
+     "badge": null
+    }
+   ]
+  }
+ ]
+}

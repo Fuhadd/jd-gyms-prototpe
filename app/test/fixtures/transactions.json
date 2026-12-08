@@ -1,0 +1,101 @@
+[
+ {
+  "id": 8,
+  "created_at": "2026-12-06T21:40:13.389395Z",
+  "date_label": "6 December",
+  "description": "4 visits in a week",
+  "amount": {
+   "pence": 50,
+   "display": "+£0.50"
+  },
+  "source": "training"
+ },
+ {
+  "id": 9,
+  "created_at": "2026-12-06T21:40:13.389395Z",
+  "date_label": "6 December",
+  "description": "4 visits in a week",
+  "amount": {
+   "pence": 50,
+   "display": "+£0.50"
+  },
+  "source": "training"
+ },
+ {
+  "id": 7,
+  "created_at": "2026-12-01T21:40:13.389395Z",
+  "date_label": "1 December",
+  "description": "Streak bonus",
+  "amount": {
+   "pence": 200,
+   "display": "+£2.00"
+  },
+  "source": "training"
+ },
+ {
+  "id": 6,
+  "created_at": "2026-11-29T21:40:13.389395Z",
+  "date_label": "29 November",
+  "description": "4 visits in a week",
+  "amount": {
+   "pence": 50,
+   "display": "+£0.50"
+  },
+  "source": "training"
+ },
+ {
+  "id": 5,
+  "created_at": "2026-11-24T21:40:13.389395Z",
+  "date_label": "24 November",
+  "description": "4 visits in a week",
+  "amount": {
+   "pence": 50,
+   "display": "+£0.50"
+  },
+  "source": "training"
+ },
+ {
+  "id": 4,
+  "created_at": "2026-11-16T21:40:13.389395Z",
+  "date_label": "16 November",
+  "description": "Streak bonus",
+  "amount": {
+   "pence": 200,
+   "display": "+£2.00"
+  },
+  "source": "training"
+ },
+ {
+  "id": 3,
+  "created_at": "2026-11-04T21:40:13.389395Z",
+  "date_label": "4 November",
+  "description": "Back on a £24.00 JD order",
+  "amount": {
+   "pence": 240,
+   "display": "+£2.40"
+  },
+  "source": "spend"
+ },
+ {
+  "id": 2,
+  "created_at": "2026-10-28T21:40:13.389395Z",
+  "date_label": "28 October",
+  "description": "Jordan L. joined with your code",
+  "amount": {
+   "pence": 500,
+   "display": "+£5.00"
+  },
+  "source": "referral"
+ },
+ {
+  "id": 1,
+  "created_at": "2026-09-28T21:40:13.389395Z",
+  "date_label": "28 September",
+  "description": "Sam K. joined with your code",
+  "amount": {
+   "pence": 500,
+   "display": "+£5.00"
+  },
+  "source": "referral"
+ }
+]

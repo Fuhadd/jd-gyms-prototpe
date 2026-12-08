@@ -1,0 +1,16 @@
+[
+ {
+  "id": "kit-20",
+  "headline": "20% off",
+  "title": "Training kit at JD",
+  "kind": "code",
+  "featured": true
+ },
+ {
+  "id": "prize-draw",
+  "headline": "Win big",
+  "title": "Monthly prize draw",
+  "kind": "draw",
+  "featured": false
+ }
+]

@@ -1,0 +1,95 @@
+{
+ "gym_id": "wigan",
+ "town": "Wigan",
+ "count": 8,
+ "capacity": 260,
+ "fraction": 0.031,
+ "level": "quiet",
+ "level_label": "Quiet",
+ "updated_at": "2026-12-08T00:40:13.389395Z",
+ "zones": [
+  {
+   "name": "Free weights",
+   "count": 3,
+   "level": "quiet",
+   "label": "Space free"
+  },
+  {
+   "name": "Cardio",
+   "count": 3,
+   "level": "quiet",
+   "label": "Space free"
+  },
+  {
+   "name": "Hybrid Training Zone",
+   "count": 2,
+   "level": "quiet",
+   "label": "Space free"
+  }
+ ],
+ "hybrid": {
+  "rigs_free": 2,
+  "rigs_total": 6
+ },
+ "typical": {
+  "day_label": "Tuesdays",
+  "points": [
+   {
+    "time": "06:00",
+    "fraction": 0.14
+   },
+   {
+    "time": "07:20",
+    "fraction": 0.3
+   },
+   {
+    "time": "08:40",
+    "fraction": 0.44
+   },
+   {
+    "time": "10:00",
+    "fraction": 0.34
+   },
+   {
+    "time": "11:20",
+    "fraction": 0.28
+   },
+   {
+    "time": "12:40",
+    "fraction": 0.36
+   },
+   {
+    "time": "14:00",
+    "fraction": 0.52
+   },
+   {
+    "time": "15:20",
+    "fraction": 0.78
+   },
+   {
+    "time": "16:40",
+    "fraction": 0.92
+   },
+   {
+    "time": "18:00",
+    "fraction": 0.72
+   },
+   {
+    "time": "19:20",
+    "fraction": 0.5
+   },
+   {
+    "time": "20:40",
+    "fraction": 0.3
+   },
+   {
+    "time": "22:00",
+    "fraction": 0.16
+   }
+  ],
+  "now_index": null
+ },
+ "quiet_after": "06:00",
+ "quiet_threshold": 91,
+ "alert_active": false
+}

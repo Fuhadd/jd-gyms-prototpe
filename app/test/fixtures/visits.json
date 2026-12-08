@@ -1,0 +1,182 @@
+[
+ {
+  "id": 41,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-12-07T17:36:00Z",
+  "checked_out_at": "2026-12-07T18:42:00Z",
+  "day_label": "Mon 7 Dec",
+  "detail": "17:36 to 18:42 · Wigan",
+  "duration_label": "1h 06"
+ },
+ {
+  "id": 40,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-12-05T17:26:00Z",
+  "checked_out_at": "2026-12-05T19:01:00Z",
+  "day_label": "Sat 5 Dec",
+  "detail": "17:26 to 19:01 · Leg day",
+  "duration_label": "1h 35"
+ },
+ {
+  "id": 39,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-12-04T17:36:00Z",
+  "checked_out_at": "2026-12-04T18:48:00Z",
+  "day_label": "Fri 4 Dec",
+  "detail": "17:36 to 18:48 · Pull day",
+  "duration_label": "1h 12"
+ },
+ {
+  "id": 38,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-12-03T06:40:00Z",
+  "checked_out_at": "2026-12-03T08:14:00Z",
+  "day_label": "Thu 3 Dec",
+  "detail": "06:40 to 08:14 · Wigan",
+  "duration_label": "1h 34"
+ },
+ {
+  "id": 37,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-12-02T06:30:00Z",
+  "checked_out_at": "2026-12-02T07:53:00Z",
+  "day_label": "Wed 2 Dec",
+  "detail": "06:30 to 07:53 · Wigan",
+  "duration_label": "1h 23"
+ },
+ {
+  "id": 36,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-30T17:51:00Z",
+  "checked_out_at": "2026-11-30T19:22:00Z",
+  "day_label": "Mon 30 Nov",
+  "detail": "17:51 to 19:22 · Pull day",
+  "duration_label": "1h 31"
+ },
+ {
+  "id": 35,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-28T17:17:00Z",
+  "checked_out_at": "2026-11-28T18:37:00Z",
+  "day_label": "Sat 28 Nov",
+  "detail": "17:17 to 18:37 · Wigan",
+  "duration_label": "1h 20"
+ },
+ {
+  "id": 34,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-26T06:45:00Z",
+  "checked_out_at": "2026-11-26T08:00:00Z",
+  "day_label": "Thu 26 Nov",
+  "detail": "06:45 to 08:00 · Wigan",
+  "duration_label": "1h 15"
+ },
+ {
+  "id": 33,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-25T17:24:00Z",
+  "checked_out_at": "2026-11-25T18:57:00Z",
+  "day_label": "Wed 25 Nov",
+  "detail": "17:24 to 18:57 · Leg day",
+  "duration_label": "1h 33"
+ },
+ {
+  "id": 32,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-24T06:21:00Z",
+  "checked_out_at": "2026-11-24T07:36:00Z",
+  "day_label": "Tue 24 Nov",
+  "detail": "06:21 to 07:36 · Push day",
+  "duration_label": "1h 15"
+ },
+ {
+  "id": 31,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-23T17:32:00Z",
+  "checked_out_at": "2026-11-23T19:02:00Z",
+  "day_label": "Mon 23 Nov",
+  "detail": "17:32 to 19:02 · Push day",
+  "duration_label": "1h 30"
+ },
+ {
+  "id": 30,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-22T17:36:00Z",
+  "checked_out_at": "2026-11-22T18:36:00Z",
+  "day_label": "Sun 22 Nov",
+  "detail": "17:36 to 18:36 · Wigan",
+  "duration_label": "1h 00"
+ },
+ {
+  "id": 29,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-21T17:22:00Z",
+  "checked_out_at": "2026-11-21T18:35:00Z",
+  "day_label": "Sat 21 Nov",
+  "detail": "17:22 to 18:35 · Wigan",
+  "duration_label": "1h 13"
+ },
+ {
+  "id": 28,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-20T06:19:00Z",
+  "checked_out_at": "2026-11-20T07:41:00Z",
+  "day_label": "Fri 20 Nov",
+  "detail": "06:19 to 07:41 · Push day",
+  "duration_label": "1h 22"
+ },
+ {
+  "id": 27,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-17T06:22:00Z",
+  "checked_out_at": "2026-11-17T07:31:00Z",
+  "day_label": "Tue 17 Nov",
+  "detail": "06:22 to 07:31 · Wigan",
+  "duration_label": "1h 09"
+ },
+ {
+  "id": 26,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-16T17:21:00Z",
+  "checked_out_at": "2026-11-16T18:20:00Z",
+  "day_label": "Mon 16 Nov",
+  "detail": "17:21 to 18:20 · Wigan",
+  "duration_label": "59 min"
+ },
+ {
+  "id": 25,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-14T06:29:00Z",
+  "checked_out_at": "2026-11-14T07:45:00Z",
+  "day_label": "Sat 14 Nov",
+  "detail": "06:29 to 07:45 · Leg day",
+  "duration_label": "1h 16"
+ },
+ {
+  "id": 24,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-13T06:15:00Z",
+  "checked_out_at": "2026-11-13T07:26:00Z",
+  "day_label": "Fri 13 Nov",
+  "detail": "06:15 to 07:26 · Push day",
+  "duration_label": "1h 11"
+ },
+ {
+  "id": 23,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-12T17:39:00Z",
+  "checked_out_at": "2026-11-12T18:47:00Z",
+  "day_label": "Thu 12 Nov",
+  "detail": "17:39 to 18:47 · Leg day",
+  "duration_label": "1h 08"
+ },
+ {
+  "id": 22,
+  "gym_id": "wigan",
+  "checked_in_at": "2026-11-11T06:35:00Z",
+  "checked_out_at": "2026-11-11T08:08:00Z",
+  "day_label": "Wed 11 Nov",
+  "detail": "06:35 to 08:08 · Leg day",
+  "duration_label": "1h 33"
+ }
+]

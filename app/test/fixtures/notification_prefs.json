@@ -1,0 +1,6 @@
+{
+ "class_reminders": true,
+ "quiet_alerts": true,
+ "waitlist_updates": true,
+ "offers": false
+}

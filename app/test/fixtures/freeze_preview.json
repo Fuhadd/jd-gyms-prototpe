@@ -1,0 +1,17 @@
+{
+ "id": null,
+ "months": 1,
+ "starts_on": "2027-01-01",
+ "ends_on": "2027-02-01",
+ "starts_label": "1 January",
+ "back_on_label": "1 February",
+ "range_label": "1 Jan – 1 Feb",
+ "pass_works_until_label": "31 December",
+ "while_frozen": {
+  "pence": 0,
+  "display": "£0.00"
+ },
+ "first_payment_back_label": "£34.99 on 1 February",
+ "streak_paused_label": "Paused at 6 weeks",
+ "in_progress": false
+}
