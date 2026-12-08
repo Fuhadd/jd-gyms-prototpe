@@ -1,0 +1,5 @@
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
+#include "Generated.xcconfig"
+
+// Simulator builds are arm64 only; Flutter 3.35 misreads the lipo output of Xcode 27.
+EXCLUDED_ARCHS[sdk=iphonesimulator*] = x86_64
