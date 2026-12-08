@@ -11,17 +11,21 @@ class BackCircleButton extends StatelessWidget {
     this.fallback = '/home',
     this.onPressed,
     this.icon,
+    this.label,
   });
   final String fallback;
   final VoidCallback? onPressed;
   final IconData? icon;
+
+  /// Screen reader label when used for something other than back or close.
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tok;
     return Semantics(
       button: true,
-      label: icon == Icons.close_rounded ? 'Close' : 'Back',
+      label: label ?? (icon == Icons.close_rounded ? 'Close' : 'Back'),
       onTap: onPressed ?? () => goBack(context, fallback),
       excludeSemantics: true,
       child: SizedBox(

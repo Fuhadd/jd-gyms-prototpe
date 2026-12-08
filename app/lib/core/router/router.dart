@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/classes/presentation/classes_screen.dart';
+import '../../features/classes/presentation/class_detail_screen.dart';
+import '../../features/classes/presentation/booked_screen.dart';
 import '../../features/gyms/presentation/gym_finder_screen.dart';
 import '../../features/gyms/presentation/gym_info_screen.dart';
 import '../../features/gyms/presentation/live_gym_screen.dart';
@@ -127,12 +130,17 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              _todo(Routes.classes, 'Classes', root: false),
-              _todo(
-                '/classes/:id/booked',
-                'Booked',
+              _page(
+                Routes.classes,
+                (s) => ClassesScreen(
+                  openFilters: s.uri.queryParameters['filters'] == '1',
+                ),
                 root: false,
-                fallback: Routes.classes,
+              ),
+              _page(
+                '/classes/:id/booked',
+                (s) => BookedScreen(id: int.parse(s.pathParameters['id']!)),
+                root: false,
               ),
               _todo(
                 '/classes/:id/rate',
@@ -203,8 +211,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       _page(Routes.setup, (_) => const SetupScreen()),
       _page(Routes.pass, (_) => const PassScreen()),
       _page(Routes.passPin, (_) => const PassPinScreen()),
-      _todo(Routes.classFilters, 'Filter classes', fallback: Routes.classes),
-      _todo('/classes/:id', 'Class', fallback: Routes.classes),
+      GoRoute(
+        path: Routes.classFilters,
+        redirect: (_, _) => '${Routes.classes}?filters=1',
+      ),
+      _page(
+        '/classes/:id',
+        (s) => ClassDetailScreen(id: int.parse(s.pathParameters['id']!)),
+      ),
       _todo(
         '/bookings/:id/cancel',
         'Cancel booking',

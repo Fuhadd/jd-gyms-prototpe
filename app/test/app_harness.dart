@@ -7,6 +7,7 @@ import 'package:jd_gyms_concept/app.dart';
 import 'package:jd_gyms_concept/core/api/api_client.dart';
 import 'package:jd_gyms_concept/core/api/token_holder.dart';
 import 'package:jd_gyms_concept/core/device/biometrics.dart';
+import 'package:jd_gyms_concept/core/device/device_actions.dart';
 import 'package:jd_gyms_concept/core/device/screen_light.dart';
 import 'package:jd_gyms_concept/core/notifications/local_notifications.dart';
 import 'package:jd_gyms_concept/core/providers.dart';
@@ -47,7 +48,9 @@ class AppHarness {
     required this.adapter,
     required this.container,
     required this.notifications,
+    required this.actions,
   });
+  final FakeDeviceActions actions;
   final FakeAdapter adapter;
   final ProviderContainer container;
   final FakeNotifications notifications;
@@ -69,6 +72,7 @@ Future<AppHarness> pumpApp(
   addTearDown(tester.view.reset);
   final adapter = FakeAdapter(api);
   final notifications = FakeNotifications();
+  final actions = FakeDeviceActions();
   final store = LocalStore.memory();
   final tokens = TokenHolder(MemorySecureStore(credentials));
   await tokens.load();
@@ -79,6 +83,7 @@ Future<AppHarness> pumpApp(
       biometricsProvider.overrideWithValue(biometrics ?? FakeBiometrics()),
       localNotificationsProvider.overrideWithValue(notifications),
       screenLightProvider.overrideWithValue(FakeScreenLight()),
+      deviceActionsProvider.overrideWithValue(actions),
       ...overrides,
       apiClientProvider.overrideWith(
         (ref) => ApiClient(
@@ -102,5 +107,6 @@ Future<AppHarness> pumpApp(
     adapter: adapter,
     container: container,
     notifications: notifications,
+    actions: actions,
   );
 }
