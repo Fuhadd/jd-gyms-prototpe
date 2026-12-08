@@ -184,13 +184,16 @@ class ListRow extends StatelessWidget {
                 if (value != null) ...[
                   const SizedBox(width: 10),
                   Flexible(
-                    child: Text(
-                      value!,
-                      textAlign: TextAlign.right,
-                      overflow: TextOverflow.ellipsis,
-                      style: onTap == null && !chevron
-                          ? AppText.bodyStrong(t.ink).copyWith(height: 1.2)
-                          : AppText.lead(t.mute, 14).copyWith(height: 1.2),
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        value!,
+                        textAlign: TextAlign.right,
+                        overflow: TextOverflow.ellipsis,
+                        style: onTap == null && !chevron
+                            ? AppText.bodyStrong(t.ink).copyWith(height: 1.2)
+                            : AppText.lead(t.mute, 14).copyWith(height: 1.2),
+                      ),
                     ),
                   ),
                 ],

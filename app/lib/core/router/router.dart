@@ -6,6 +6,8 @@ import '../../features/gyms/presentation/gym_finder_screen.dart';
 import '../../features/gyms/presentation/gym_info_screen.dart';
 import '../../features/gyms/presentation/live_gym_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/pass/presentation/pass_pin_screen.dart';
+import '../../features/pass/presentation/pass_screen.dart';
 import '../../features/join/presentation/join_details_screen.dart';
 import '../../features/join/presentation/join_done_screen.dart';
 import '../../features/join/presentation/join_gym_screen.dart';
@@ -199,8 +201,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       _page(Routes.joinPay, (_) => const JoinPayScreen()),
       _page(Routes.joinDone, (_) => const JoinDoneScreen()),
       _page(Routes.setup, (_) => const SetupScreen()),
-      _todo(Routes.pass, 'Entry pass'),
-      _todo(Routes.passPin, 'Entry PIN', fallback: Routes.pass),
+      _page(Routes.pass, (_) => const PassScreen()),
+      _page(Routes.passPin, (_) => const PassPinScreen()),
       _todo(Routes.classFilters, 'Filter classes', fallback: Routes.classes),
       _todo('/classes/:id', 'Class', fallback: Routes.classes),
       _todo(

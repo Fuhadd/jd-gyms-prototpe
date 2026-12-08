@@ -7,6 +7,7 @@ import 'package:jd_gyms_concept/app.dart';
 import 'package:jd_gyms_concept/core/api/api_client.dart';
 import 'package:jd_gyms_concept/core/api/token_holder.dart';
 import 'package:jd_gyms_concept/core/device/biometrics.dart';
+import 'package:jd_gyms_concept/core/device/screen_light.dart';
 import 'package:jd_gyms_concept/core/notifications/local_notifications.dart';
 import 'package:jd_gyms_concept/core/providers.dart';
 import 'package:jd_gyms_concept/core/router/router.dart';
@@ -61,6 +62,7 @@ Future<AppHarness> pumpApp(
   Credentials? credentials,
   Biometrics? biometrics,
   String? location,
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = const Size(390 * 3, 844 * 3);
   tester.view.devicePixelRatio = 3;
@@ -76,6 +78,8 @@ Future<AppHarness> pumpApp(
       tokenHolderProvider.overrideWithValue(tokens),
       biometricsProvider.overrideWithValue(biometrics ?? FakeBiometrics()),
       localNotificationsProvider.overrideWithValue(notifications),
+      screenLightProvider.overrideWithValue(FakeScreenLight()),
+      ...overrides,
       apiClientProvider.overrideWith(
         (ref) => ApiClient(
           tokens: tokens,
