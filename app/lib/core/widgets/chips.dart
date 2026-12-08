@@ -186,3 +186,29 @@ class SegmentedChoice<T> extends StatelessWidget {
     );
   }
 }
+
+/// A static label chip, as in a gym's facilities. [tinted] marks the highlighted one.
+class Tag extends StatelessWidget {
+  const Tag(this.label, {super.key, this.tinted = false, this.height = 34});
+  final String label;
+  final bool tinted;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tok;
+    return Container(
+      constraints: BoxConstraints(minHeight: height),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: tinted ? t.tint : t.card,
+        borderRadius: BorderRadius.circular(height / 2),
+        border: Border.all(color: tinted ? t.tintLine : t.line),
+      ),
+      child: Text(
+        label,
+        style: tinted ? AppText.smallStrong(t.tintInk) : AppText.small(t.ink),
+      ),
+    );
+  }
+}

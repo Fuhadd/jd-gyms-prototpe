@@ -7,7 +7,7 @@ APP=com.example.jdgymsconcept
 xcrun simctl ui booted appearance "$MODE" >/dev/null
 DATA=$(xcrun simctl get_app_container booted "$APP" data)
 mkdir -p "$DATA/Documents"
-printf '%s' "$ROUTE" > "$DATA/Documents/start_route.txt"
+printf "%s\n%s\n" "$ROUTE" "${LOGIN:-@nolock}" > "$DATA/Documents/start_route.txt"
 xcrun simctl terminate booted "$APP" >/dev/null 2>&1 || true
 xcrun simctl launch booted "$APP" >/dev/null
 sleep "${WAIT:-6}"

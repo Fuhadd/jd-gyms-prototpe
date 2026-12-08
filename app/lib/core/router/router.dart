@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/gyms/presentation/gym_finder_screen.dart';
+import '../../features/gyms/presentation/gym_info_screen.dart';
+import '../../features/gyms/presentation/live_gym_screen.dart';
+import '../../features/home/presentation/home_screen.dart';
 import '../../features/join/presentation/join_details_screen.dart';
 import '../../features/join/presentation/join_done_screen.dart';
 import '../../features/join/presentation/join_gym_screen.dart';
@@ -94,11 +98,23 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           StatefulShellBranch(
             routes: [
-              _todo(Routes.home, 'Home', root: false),
+              _page(Routes.home, (_) => const HomeScreen(), root: false),
               _todo(Routes.notifications, 'Notifications', root: false),
-              _todo(Routes.gymFinder, 'Find a gym', root: false),
-              _todo('/gyms/:gymId/live', 'Live gym', root: false),
-              _todo('/gyms/:gymId', 'Gym', root: false),
+              _page(
+                Routes.gymFinder,
+                (_) => const GymFinderScreen(),
+                root: false,
+              ),
+              _page(
+                '/gyms/:gymId/live',
+                (s) => LiveGymScreen(gymId: s.pathParameters['gymId']!),
+                root: false,
+              ),
+              _page(
+                '/gyms/:gymId',
+                (s) => GymInfoScreen(gymId: s.pathParameters['gymId']!),
+                root: false,
+              ),
               _todo(Routes.progress, 'Progress', root: false),
               _todo(
                 Routes.paymentFailed,

@@ -8,6 +8,7 @@ export 'header.dart';
 export 'motion.dart';
 export 'page.dart';
 export 'pass_card.dart';
+export 'poll.dart';
 export 'redirect.dart';
 export 'rows.dart';
 export 'sheets.dart';

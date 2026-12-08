@@ -111,8 +111,9 @@ void main() {
     expect(find.text("Two taps and\nyou're set"), findsOneWidget);
     await tester.tap(find.text('Finish'));
     await tester.pumpAndSettle();
-    final setup = h.adapter.requests.last;
-    expect(setup.path, '/members/me/setup');
+    final setup = h.adapter.requests.firstWhere(
+      (r) => r.path == '/members/me/setup',
+    );
     expect((setup.data as Map)['face_id'], isTrue);
     expect(h.notifications.permissionAsked, isTrue);
     expect(h.container.read(biometricsEnabledProvider), isTrue);

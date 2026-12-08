@@ -39,16 +39,7 @@ class SessionController extends Notifier<SessionState> {
 
   /// Stores tokens from `/auth/verify`, `/auth/refresh` or joining.
   Future<void> signedIn(Map<String, dynamic> tokenResponse) async {
-    final m = tokenResponse['member'] as Map<String, dynamic>;
-    final c = Credentials(
-      accessToken: tokenResponse['access_token'] as String,
-      refreshToken: tokenResponse['refresh_token'] as String,
-      deviceId: tokenResponse['device_id'] as int,
-      passSecret: tokenResponse['pass_secret'] as String,
-      memberId: m['id'] as int,
-      firstName: m['first_name'] as String,
-      email: m['email'] as String,
-    );
+    final c = credentialsFromTokens(tokenResponse);
     await ref.read(tokenHolderProvider).set(c);
     state = SessionState(AuthStatus.signedIn, c);
   }
@@ -76,6 +67,20 @@ class SessionController extends Notifier<SessionState> {
     await ref.read(localStoreProvider).clearCache();
     state = const SessionState.signedOut();
   }
+}
+
+/// Builds stored credentials from a token response.
+Credentials credentialsFromTokens(Map<String, dynamic> r) {
+  final m = r['member'] as Map<String, dynamic>;
+  return Credentials(
+    accessToken: r['access_token'] as String,
+    refreshToken: r['refresh_token'] as String,
+    deviceId: r['device_id'] as int,
+    passSecret: r['pass_secret'] as String,
+    memberId: m['id'] as int,
+    firstName: m['first_name'] as String,
+    email: m['email'] as String,
+  );
 }
 
 /// Whether to show the biometric lock on a cold start. Tests turn it off.

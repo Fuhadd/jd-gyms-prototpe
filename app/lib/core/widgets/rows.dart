@@ -106,7 +106,13 @@ class GroupCard extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: padding),
                 child: Divider(height: 1, thickness: 1, color: t.line),
               ),
-            children[i],
+            if (children[i] is ListRow || children[i] is ToggleRow)
+              children[i]
+            else
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: padding),
+                child: children[i],
+              ),
           ],
         ],
       ),
@@ -115,6 +121,7 @@ class GroupCard extends StatelessWidget {
 }
 
 /// A tappable row with a label, optional leading icon, optional value and a chevron.
+/// Without a tap action and chevron it is a summary row, with the value in bold.
 class ListRow extends StatelessWidget {
   const ListRow({
     super.key,
@@ -181,7 +188,9 @@ class ListRow extends StatelessWidget {
                       value!,
                       textAlign: TextAlign.right,
                       overflow: TextOverflow.ellipsis,
-                      style: AppText.lead(t.mute, 14).copyWith(height: 1.2),
+                      style: onTap == null && !chevron
+                          ? AppText.bodyStrong(t.ink).copyWith(height: 1.2)
+                          : AppText.lead(t.mute, 14).copyWith(height: 1.2),
                     ),
                   ),
                 ],
