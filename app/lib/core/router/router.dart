@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/classes/presentation/cancel_booking_sheet.dart';
+import '../../features/classes/presentation/spot_offered_screen.dart';
+import '../../features/classes/presentation/rate_class_screen.dart';
+import '../../features/classes/presentation/my_bookings_screen.dart';
 import '../../features/classes/presentation/classes_screen.dart';
 import '../../features/classes/presentation/class_detail_screen.dart';
 import '../../features/classes/presentation/booked_screen.dart';
@@ -21,6 +25,7 @@ import '../../features/auth/presentation/check_email_screen.dart';
 import '../../features/auth/presentation/verify_link_screen.dart';
 import '../../features/auth/presentation/welcome_screen.dart';
 import '../session/session.dart';
+import '../widgets/sheets.dart';
 import '../widgets/tab_shell.dart';
 import 'placeholder_screen.dart';
 import 'routes.dart';
@@ -45,6 +50,29 @@ GoRoute _page(
   parentNavigatorKey: root ? rootNavigatorKey : null,
   builder: (context, state) => build(state),
 );
+
+/// A route shown as a bottom sheet over the screen below it, so it still works as a
+/// deep link (CancelBooking, for example).
+GoRoute sheetRoute(String path, Widget Function(GoRouterState s) build) =>
+    GoRoute(
+      path: path,
+      parentNavigatorKey: rootNavigatorKey,
+      pageBuilder: (context, state) => CustomTransitionPage<void>(
+        key: state.pageKey,
+        opaque: false,
+        barrierDismissible: true,
+        barrierColor: Colors.black.withValues(alpha: .4),
+        transitionDuration: const Duration(milliseconds: 250),
+        reverseTransitionDuration: const Duration(milliseconds: 200),
+        child: SheetRouteFrame(child: build(state)),
+        transitionsBuilder: (context, animation, _, child) => SlideTransition(
+          position: Tween(begin: const Offset(0, 1), end: Offset.zero).animate(
+            CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+          ),
+          child: child,
+        ),
+      ),
+    );
 
 GoRoute _todo(
   String path,
@@ -142,19 +170,25 @@ final routerProvider = Provider<GoRouter>((ref) {
                 (s) => BookedScreen(id: int.parse(s.pathParameters['id']!)),
                 root: false,
               ),
-              _todo(
+              _page(
                 '/classes/:id/rate',
-                'How was it?',
+                (s) => RateClassScreen(
+                  classId: int.parse(s.pathParameters['id']!),
+                ),
                 root: false,
-                fallback: Routes.classes,
               ),
-              _todo(
+              _page(
                 Routes.myBookings,
-                'My bookings',
+                (_) => const MyBookingsScreen(),
                 root: false,
-                fallback: Routes.classes,
               ),
-              _todo('/waitlist/:id/offer', 'A space opened up', root: false),
+              _page(
+                '/waitlist/:id/offer',
+                (s) => SpotOfferedScreen(
+                  entryId: int.parse(s.pathParameters['id']!),
+                ),
+                root: false,
+              ),
             ],
           ),
           StatefulShellBranch(
@@ -219,10 +253,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         '/classes/:id',
         (s) => ClassDetailScreen(id: int.parse(s.pathParameters['id']!)),
       ),
-      _todo(
+      sheetRoute(
         '/bookings/:id/cancel',
-        'Cancel booking',
-        fallback: Routes.myBookings,
+        (s) =>
+            CancelBookingSheet(bookingId: int.parse(s.pathParameters['id']!)),
       ),
       _todo('/gyms/:gymId/contact', 'Contact your gym'),
       _todo(Routes.details, 'Personal details', fallback: Routes.profile),

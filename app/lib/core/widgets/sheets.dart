@@ -199,3 +199,16 @@ void showToast(BuildContext context, String message) {
       SnackBar(content: Text(message), duration: const Duration(seconds: 3)),
     );
 }
+
+/// Places a [BottomSheetScaffold] at the bottom of a transparent route, like a modal
+/// sheet.
+class SheetRouteFrame extends StatelessWidget {
+  const SheetRouteFrame({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.bottomCenter,
+    child: Material(type: MaterialType.transparency, child: child),
+  );
+}

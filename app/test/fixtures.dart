@@ -5,9 +5,32 @@ import 'package:dio/dio.dart' show RequestOptions;
 
 import 'helpers.dart';
 
-/// Real API responses saved by tool/capture_fixtures.py.
+/// The day the fixtures were captured. Dates in them are moved by whole days so that
+/// "today" in a fixture is always the day the tests run.
+final _captured = DateTime.utc(2026, 12, 8);
+final _shift = DateTime.utc(
+  DateTime.now().year,
+  DateTime.now().month,
+  DateTime.now().day,
+).difference(_captured);
+final _date = RegExp(r'\b(\d{4})-(\d{2})-(\d{2})(?=T|")');
+
+String _shifted(String json) => _shift.inDays == 0
+    ? json
+    : json.replaceAllMapped(_date, (m) {
+        final d = DateTime.utc(
+          int.parse(m[1]!),
+          int.parse(m[2]!),
+          int.parse(m[3]!),
+        ).add(_shift);
+        return '${d.year.toString().padLeft(4, '0')}-'
+            '${d.month.toString().padLeft(2, '0')}-'
+            '${d.day.toString().padLeft(2, '0')}';
+      });
+
+/// Real API responses saved by tool/capture_fixtures.py, with dates moved to today.
 dynamic fx(String name) =>
-    jsonDecode(File('test/fixtures/$name.json').readAsStringSync());
+    jsonDecode(_shifted(File('test/fixtures/$name.json').readAsStringSync()));
 
 const _getRoutes = <String, String>{
   '/members/me': 'member',
