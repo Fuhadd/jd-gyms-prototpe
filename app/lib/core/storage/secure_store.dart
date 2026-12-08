@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 /// Credentials that must never sit in plain storage: tokens, the device id and the
@@ -76,7 +77,15 @@ class DeviceSecureStore implements SecureStore {
 
   @override
   Future<Credentials?> read() async {
-    final all = await _s.readAll();
+    final Map<String, String> all;
+    try {
+      all = await _s.readAll();
+    } on PlatformException {
+      // The keystore can lose its key (restored backups, some emulators). Start signed
+      // out rather than stuck on the splash screen.
+      await _s.deleteAll().catchError((_) {});
+      return null;
+    }
     final mine = {
       for (final e in all.entries)
         if (e.key.startsWith(_prefix)) e.key.substring(_prefix.length): e.value,
