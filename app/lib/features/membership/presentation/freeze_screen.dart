@@ -36,7 +36,8 @@ class _FreezeScreenState extends ConsumerState<FreezeScreen> {
   @override
   Widget build(BuildContext context) {
     final t = context.tok;
-    final m = ref.watch(membershipProvider).valueOrNull?.value;
+    final loaded = ref.watch(membershipProvider).valueOrNull;
+    final m = loaded?.value;
     final existing = m?.freeze;
     final months = _months ?? existing?.months ?? 2;
     final preview = ref.watch(freezePreviewProvider(months));
@@ -49,6 +50,10 @@ class _FreezeScreenState extends ConsumerState<FreezeScreen> {
         : 'Change to $months month${months == 1 ? '' : 's'}';
     return FlowPage(
       content: [
+        if (loaded?.fromCache ?? false) ...[
+          const OfflineBanner(),
+          const SizedBox(height: 8),
+        ],
         const Align(
           alignment: Alignment.centerLeft,
           child: BackCircleButton(fallback: Routes.profile),

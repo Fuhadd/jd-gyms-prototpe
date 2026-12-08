@@ -49,8 +49,10 @@ class AppHarness {
     required this.container,
     required this.notifications,
     required this.actions,
+    required this.store,
   });
   final FakeDeviceActions actions;
+  final LocalStore store;
   final FakeAdapter adapter;
   final ProviderContainer container;
   final FakeNotifications notifications;
@@ -66,19 +68,21 @@ Future<AppHarness> pumpApp(
   Biometrics? biometrics,
   String? location,
   List<Override> overrides = const [],
+  LocalStore? store,
+  bool offline = false,
 }) async {
   tester.view.physicalSize = const Size(390 * 3, 844 * 3);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  final adapter = FakeAdapter(api);
+  final adapter = FakeAdapter(api)..offline = offline;
   final notifications = FakeNotifications();
   final actions = FakeDeviceActions();
-  final store = LocalStore.memory();
+  final localStore = store ?? LocalStore.memory();
   final tokens = TokenHolder(MemorySecureStore(credentials));
   await tokens.load();
   final container = ProviderContainer(
     overrides: [
-      localStoreProvider.overrideWithValue(store),
+      localStoreProvider.overrideWithValue(localStore),
       tokenHolderProvider.overrideWithValue(tokens),
       biometricsProvider.overrideWithValue(biometrics ?? FakeBiometrics()),
       localNotificationsProvider.overrideWithValue(notifications),
@@ -108,5 +112,6 @@ Future<AppHarness> pumpApp(
     container: container,
     notifications: notifications,
     actions: actions,
+    store: localStore,
   );
 }

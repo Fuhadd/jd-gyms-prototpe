@@ -53,6 +53,10 @@ class _CancelScreenState extends ConsumerState<CancelScreen> {
     }
     return FlowPage(
       content: [
+        if (m.valueOrNull?.fromCache ?? false) ...[
+          const OfflineBanner(),
+          const SizedBox(height: 8),
+        ],
         const Align(
           alignment: Alignment.centerLeft,
           child: BackCircleButton(fallback: Routes.profile),
