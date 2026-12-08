@@ -1,4 +1,4 @@
-.PHONY: help api seed test test-api test-app lint format openapi app-ios app-android goldens integration
+.PHONY: help api seed test test-api test-app lint format openapi app-ios app-android goldens integration icons
 
 IOS_DEVICE ?= iPhone 17 Pro
 ANDROID_AVD ?= Medium_Phone_API_36.1
@@ -13,6 +13,7 @@ help:
 	@echo "make test         Run backend and app tests"
 	@echo "make goldens      Regenerate the golden screenshots"
 	@echo "make integration  Run the end-to-end test on the iOS simulator (needs make api)"
+	@echo "make icons        Redraw the launcher icons and launch images from text"
 	@echo "make lint         ruff + flutter analyze"
 	@echo "make openapi      Export docs/openapi.json and docs/API.md"
 
@@ -40,6 +41,9 @@ format:
 
 openapi:
 	cd api && uv run python -m api.scripts.export_openapi ../docs
+
+icons:
+	uv run --project api --with pillow python tool/make_icons.py
 
 goldens:
 	cd app && flutter test --update-goldens test/goldens

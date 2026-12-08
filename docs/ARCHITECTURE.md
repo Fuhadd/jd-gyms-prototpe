@@ -109,3 +109,6 @@ last four are shown as previews in Settings → Wallet, watch and widgets.
 Fixtures in `app/test/fixtures` are real API responses saved by `tool/capture_fixtures.py`;
 their dates move to the day the tests run. Goldens fix the clock and load the bundled fonts,
 and are rendered on macOS: regenerate them with `make goldens` after a visual change.
+
+The launcher icons and launch images are drawn from text by `tool/make_icons.py`
+(`make icons`): the letters JD in Manrope ExtraBold on the brand green. No logo files are used.
