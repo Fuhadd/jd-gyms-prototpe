@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/membership/presentation/freeze_done_screen.dart';
+import '../../features/membership/presentation/freeze_screen.dart';
+import '../../features/membership/presentation/change_plan_screen.dart';
+import '../../features/profile/presentation/details_screen.dart';
+import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/rewards/presentation/refer_screen.dart';
 import '../../features/rewards/presentation/offer_detail_screen.dart';
 import '../../features/rewards/presentation/link_status_screen.dart';
@@ -217,7 +222,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              _todo(Routes.profile, 'Profile', root: false),
+              _page(Routes.profile, (_) => const ProfileScreen(), root: false),
               _todo(
                 Routes.settings,
                 'Settings',
@@ -261,10 +266,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             CancelBookingSheet(bookingId: int.parse(s.pathParameters['id']!)),
       ),
       _todo('/gyms/:gymId/contact', 'Contact your gym'),
-      _todo(Routes.details, 'Personal details', fallback: Routes.profile),
-      _todo(Routes.changePlan, 'Change plan', fallback: Routes.profile),
-      _todo(Routes.freeze, 'Freeze', fallback: Routes.profile),
-      _todo(Routes.freezeDone, 'Freeze booked', fallback: Routes.profile),
+      _page(Routes.details, (_) => const DetailsScreen()),
+      _page(Routes.changePlan, (_) => const ChangePlanScreen()),
+      _page(Routes.freeze, (_) => const FreezeScreen()),
+      _page(Routes.freezeDone, (_) => const FreezeDoneScreen()),
       _todo(Routes.payments, 'Payments and receipts', fallback: Routes.profile),
       _todo(Routes.paymentMethod, 'Payment method', fallback: Routes.payments),
       _todo(Routes.cancel, 'Cancel', fallback: Routes.profile),
