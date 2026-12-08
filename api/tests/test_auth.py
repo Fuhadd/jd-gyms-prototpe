@@ -10,7 +10,7 @@ def test_magic_link_returns_202_and_dev_code(client):
     body = res.json()
     assert body["sent"] is True
     assert len(body["dev_code"]) == 6
-    assert body["dev_link"].startswith("jdgymsconcept://auth/verify?token=")
+    assert body["dev_link"].startswith("jdgymsconcept://app/auth/verify?token=")
 
 
 def test_magic_link_unknown_email_does_not_leak(client):

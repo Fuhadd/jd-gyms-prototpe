@@ -11,6 +11,7 @@ class Routes {
   static const joinPay = '/join/pay';
   static const joinDone = '/join/done';
   static const setup = '/setup';
+  static const verifyLink = '/auth/verify';
 
   // Home tab
   static const home = '/home';
@@ -66,6 +67,7 @@ class Routes {
   static bool isPublic(String path) =>
       path == welcome ||
       path.startsWith('$welcome/') ||
+      path == verifyLink ||
       path == joinGym ||
-      path.startsWith('$joinGym/');
+      (path.startsWith('$joinGym/') && path != joinDone);
 }

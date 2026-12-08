@@ -6624,7 +6624,7 @@
             "title": "Dev Link",
             "description": "Dev only.",
             "examples": [
-              "jdgymsconcept://auth/verify?token=..."
+              "jdgymsconcept://app/auth/verify?token=..."
             ]
           }
         },

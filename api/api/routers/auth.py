@@ -41,7 +41,9 @@ class MagicLinkResponse(ApiModel):
         description="Dev mode only: the 6-digit code, so the app can finish sign-in.",
     )
     dev_link: str | None = Field(
-        default=None, examples=["jdgymsconcept://auth/verify?token=..."], description="Dev only."
+        default=None,
+        examples=["jdgymsconcept://app/auth/verify?token=..."],
+        description="Dev only.",
     )
 
 
@@ -142,7 +144,7 @@ def magic_link(body: MagicLinkRequest, session: SessionDep, settings: SettingsDe
         )
         session.commit()
         log.warning(
-            "Magic link for %s: %s://auth/verify?token=%s (code %s)",
+            "Magic link for %s: %s://app/auth/verify?token=%s (code %s)",
             email,
             settings.public_app_scheme,
             token,
@@ -167,7 +169,7 @@ def magic_link(body: MagicLinkRequest, session: SessionDep, settings: SettingsDe
         expires_in_s=settings.magic_link_ttl_s,
         resend_after_s=RESEND_COOLDOWN_S,
         dev_code=code if dev else None,
-        dev_link=f"{settings.public_app_scheme}://auth/verify?token={token}"
+        dev_link=f"{settings.public_app_scheme}://app/auth/verify?token={token}"
         if dev and token
         else None,
     )

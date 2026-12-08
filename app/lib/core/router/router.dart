@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/presentation/check_email_screen.dart';
+import '../../features/auth/presentation/verify_link_screen.dart';
+import '../../features/auth/presentation/welcome_screen.dart';
 import '../session/session.dart';
 import '../widgets/tab_shell.dart';
 import 'placeholder_screen.dart';
@@ -41,28 +44,30 @@ GoRoute _todo(
 
 String? redirectFor(SessionState session, Uri uri) {
   final path = uri.path;
+  final status = session.status;
   if (path == '/' || path.isEmpty) {
-    return session.status == AuthStatus.signedOut
-        ? Routes.welcome
-        : Routes.home;
+    return status == AuthStatus.signedIn ? Routes.home : Routes.welcome;
   }
-  final public = Routes.isPublic(path);
-  if (session.status == AuthStatus.signedOut && !public) {
+  // Signed out, or signed in but waiting for Face ID: keep the link for afterwards.
+  if (status != AuthStatus.signedIn && !Routes.isPublic(path)) {
     return Uri(
       path: Routes.welcome,
       queryParameters: {'next': uri.toString()},
     ).toString();
   }
-  if (session.status != AuthStatus.signedOut &&
+  if (status == AuthStatus.signedIn &&
       (path == Routes.welcome || path == Routes.checkEmail)) {
-    final next = uri.queryParameters['next'];
-    return next != null &&
-            next.startsWith('/') &&
-            !Routes.isPublic(Uri.parse(next).path)
-        ? next
-        : Routes.home;
+    return safeNext(uri.queryParameters['next']) ?? Routes.home;
   }
   return null;
+}
+
+/// Accepts only in-app paths that need a session, so a link can't bounce somewhere odd.
+String? safeNext(String? next) {
+  if (next == null || !next.startsWith('/') || next.startsWith('//')) {
+    return null;
+  }
+  return Routes.isPublic(Uri.parse(next).path) ? null : next;
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -154,8 +159,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
-      _todo(Routes.welcome, 'Welcome'),
-      _todo(Routes.checkEmail, 'Check your email', fallback: Routes.welcome),
+      _page(
+        Routes.welcome,
+        (s) => WelcomeScreen(next: safeNext(s.uri.queryParameters['next'])),
+      ),
+      _page(Routes.checkEmail, (_) => const CheckEmailScreen()),
+      _page(
+        Routes.verifyLink,
+        (s) => VerifyLinkScreen(token: s.uri.queryParameters['token']),
+      ),
       _todo(Routes.joinGym, 'Choose your gym', fallback: Routes.welcome),
       _todo(Routes.joinPlan, 'Choose a plan', fallback: Routes.joinGym),
       _todo(Routes.joinDetails, 'Your details', fallback: Routes.joinPlan),

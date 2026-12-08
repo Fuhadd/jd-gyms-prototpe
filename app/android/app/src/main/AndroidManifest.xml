@@ -28,7 +28,7 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Deep links: jdgymsconcept://classes/12, jdgymsconcept://auth/verify?token=... -->
+            <!-- Deep links: jdgymsconcept://app/classes/12, jdgymsconcept://app/auth/verify?token=... -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

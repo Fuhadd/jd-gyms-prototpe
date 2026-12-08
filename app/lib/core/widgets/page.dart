@@ -63,11 +63,11 @@ class AppPage extends StatelessWidget {
 class FlowPage extends StatelessWidget {
   const FlowPage({
     super.key,
-    required this.children,
+    required this.content,
     this.bottom,
     this.background,
   });
-  final List<Widget> children;
+  final List<Widget> content;
   final List<Widget>? bottom;
   final Color? background;
 
@@ -86,7 +86,7 @@ class FlowPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    ...children,
+                    ...content,
                     if (bottom != null) ...[
                       const Spacer(),
                       const SizedBox(height: 20),

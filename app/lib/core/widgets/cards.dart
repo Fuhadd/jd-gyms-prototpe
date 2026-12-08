@@ -169,7 +169,14 @@ class Pill extends StatelessWidget {
             Icon(icon, size: 14, color: fg),
             const SizedBox(width: 6),
           ],
-          Text(label, style: AppText.smallStrong(fg, 12)),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppText.smallStrong(fg, 12),
+            ),
+          ),
         ],
       ),
     );
