@@ -17,6 +17,9 @@ abstract class DeviceActions {
   Future<void> share(String text, {String? subject});
   Future<bool> openUrl(Uri uri);
   Future<void> copy(String text);
+
+  /// Opens the share sheet for a file, such as a receipt PDF.
+  Future<void> shareFile(String path, {String? subject});
 }
 
 class PhoneActions implements DeviceActions {
@@ -65,6 +68,17 @@ class PhoneActions implements DeviceActions {
   @override
   Future<void> copy(String text) =>
       Clipboard.setData(ClipboardData(text: text));
+
+  @override
+  Future<void> shareFile(String path, {String? subject}) async {
+    try {
+      await SharePlus.instance.share(
+        ShareParams(files: [XFile(path)], subject: subject),
+      );
+    } on Exception {
+      // Nothing to do if the share sheet can't open.
+    }
+  }
 }
 
 class FakeDeviceActions implements DeviceActions {
@@ -72,6 +86,11 @@ class FakeDeviceActions implements DeviceActions {
   final shared = <String>[];
   final opened = <Uri>[];
   final copied = <String>[];
+  final files = <String>[];
+
+  @override
+  Future<void> shareFile(String path, {String? subject}) async =>
+      files.add(path);
 
   @override
   Future<void> copy(String text) async => copied.add(text);

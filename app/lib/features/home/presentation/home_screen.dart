@@ -12,7 +12,9 @@ import '../../classes/data/bookings_repository.dart';
 import '../../classes/domain/class_models.dart';
 import '../../gyms/data/gyms_repository.dart';
 import '../../gyms/domain/gym_models.dart';
+import '../../membership/data/membership_repository.dart';
 import '../../notifications/data/notifications_repository.dart';
+import '../../payments/presentation/payment_failed_card.dart';
 import '../../profile/data/member_repository.dart';
 import '../../progress/data/progress_repository.dart';
 
@@ -34,6 +36,11 @@ class HomeScreen extends ConsumerWidget {
     final occ = ref.watch(occupancyProvider(gymId));
     final progress = ref.watch(progressProvider);
     final bookings = ref.watch(bookingsProvider);
+    final failed = ref
+        .watch(membershipProvider)
+        .valueOrNull
+        ?.value
+        .paymentFailed;
     final unread =
         ref.watch(notificationsProvider).valueOrNull?.value.unreadCount ?? 0;
     final first =
@@ -64,6 +71,7 @@ class HomeScreen extends ConsumerWidget {
         ..invalidate(occupancyProvider(gymId))
         ..invalidate(progressProvider)
         ..invalidate(bookingsProvider)
+        ..invalidate(membershipProvider)
         ..invalidate(notificationsProvider);
       try {
         await ref.read(memberProvider.future);
@@ -140,6 +148,10 @@ class HomeScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 18),
+          if (failed != null) ...[
+            PaymentFailedCard(f: failed),
+            const SizedBox(height: 14),
+          ],
           _PassHero(onTap: () => context.push(Routes.pass)),
           const SizedBox(height: 12),
           IntrinsicHeight(

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/payments/presentation/payment_failed_screen.dart';
+import '../../features/payments/presentation/payment_method_screen.dart';
+import '../../features/payments/presentation/payments_screen.dart';
 import '../../features/membership/presentation/freeze_done_screen.dart';
 import '../../features/membership/presentation/freeze_screen.dart';
 import '../../features/membership/presentation/change_plan_screen.dart';
@@ -163,9 +166,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                 (_) => const ProgressScreen(),
                 root: false,
               ),
-              _todo(
+              _page(
                 Routes.paymentFailed,
-                "Payment didn't go through",
+                (_) => const PaymentFailedScreen(),
                 root: false,
               ),
             ],
@@ -270,8 +273,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       _page(Routes.changePlan, (_) => const ChangePlanScreen()),
       _page(Routes.freeze, (_) => const FreezeScreen()),
       _page(Routes.freezeDone, (_) => const FreezeDoneScreen()),
-      _todo(Routes.payments, 'Payments and receipts', fallback: Routes.profile),
-      _todo(Routes.paymentMethod, 'Payment method', fallback: Routes.payments),
+      _page(Routes.payments, (_) => const PaymentsScreen()),
+      _page(Routes.paymentMethod, (_) => const PaymentMethodScreen()),
       _todo(Routes.cancel, 'Cancel', fallback: Routes.profile),
       _todo(
         Routes.cancelDone,
