@@ -82,18 +82,27 @@ class FlowPage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: c.maxHeight - 28),
-              child: IntrinsicHeight(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ...content,
-                    if (bottom != null) ...[
-                      const Spacer(),
-                      const SizedBox(height: 20),
-                      ...bottom!,
-                    ],
-                  ],
-                ),
+              // spaceBetween pins the bottom actions without intrinsic sizing, which
+              // mis-measures multi-line text fields.
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: content,
+                  ),
+                  if (bottom != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        mainAxisSize: MainAxisSize.min,
+                        children: bottom!,
+                      ),
+                    ),
+                ],
               ),
             ),
           ),

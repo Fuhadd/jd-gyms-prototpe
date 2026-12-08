@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/support/presentation/contact_gym_screen.dart';
+import '../../features/support/presentation/feedback_screen.dart';
+import '../../features/support/presentation/support_screen.dart';
+import '../../features/support/presentation/help_screen.dart';
 import '../../features/membership/presentation/cancel_done_screen.dart';
 import '../../features/membership/presentation/cancel_screen.dart';
 import '../../features/settings/presentation/delete_account_screen.dart';
@@ -237,7 +241,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 (_) => const SettingsScreen(),
                 root: false,
               ),
-              _todo(Routes.help, 'Help', root: false, fallback: Routes.profile),
+              _page(Routes.help, (_) => const HelpScreen(), root: false),
               _page(Routes.refer, (_) => const ReferScreen(), root: false),
             ],
           ),
@@ -273,7 +277,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         (s) =>
             CancelBookingSheet(bookingId: int.parse(s.pathParameters['id']!)),
       ),
-      _todo('/gyms/:gymId/contact', 'Contact your gym'),
+      _page(
+        '/gyms/:gymId/contact',
+        (s) => ContactGymScreen(gymId: s.pathParameters['gymId']!),
+      ),
       _page(Routes.details, (_) => const DetailsScreen()),
       _page(Routes.changePlan, (_) => const ChangePlanScreen()),
       _page(Routes.freeze, (_) => const FreezeScreen()),
@@ -286,8 +293,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       _page(Routes.devices, (_) => const DevicesScreen()),
       _page(Routes.deleteAccount, (_) => const DeleteAccountScreen()),
       _todo(Routes.demo, 'Demo panel', fallback: Routes.settings),
-      _todo(Routes.support, 'Support', fallback: Routes.help),
-      _todo(Routes.feedback, 'App feedback', fallback: Routes.help),
+      _page(Routes.support, (_) => const SupportScreen()),
+      _page(Routes.feedback, (_) => const FeedbackScreen()),
       _todo(
         Routes.beyond,
         'Wallet, watch and widgets',
